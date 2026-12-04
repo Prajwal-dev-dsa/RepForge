@@ -1,8 +1,10 @@
 # RepForge — Project Status
 
 **Last Updated:** 2026-12-05  
-**Current Batch:** Batch 5 + Production Same-Origin Proxy Fix (Code Complete; Pending Dashboard Redeploy)  
-**Next Step:** Set `YOUR-ACTUAL-RENDER-SERVICE.onrender.com` in `client/vercel.json`, update Vercel & Render env vars, and redeploy both platforms
+**Current Batch:** Final Production Proxy & Refresh Cookie Configuration (Code Committed; Pending Dashboard Redeploy)  
+**Deployed URLs:**
+- Frontend (Vercel): `https://repforge-rust.vercel.app`
+- Backend (Render): `https://repforge-avl8.onrender.com`
 
 ---
 
@@ -12,13 +14,12 @@
 - [x] **Batch 3 — Complete Backend & Authentication**
 - [x] **Batch 4 — MongoDB Atlas, Membership Lifecycle & Razorpay Test Mode**
 - [x] **Batch 5 — Final QA, Security Hardening, Env Config & Deployment Readiness**
-- [x] **Production Refresh Token Proxy Fix:**
-  - [x] Added `/api/:path*` reverse proxy rewrite before SPA fallback in `client/vercel.json`.
-  - [x] Added `noStoreCache` middleware (`Cache-Control: no-store, no-cache, must-revalidate, private`) on `/api/v1/auth`, `/users`, `/admin`, `/payments`, and `/memberships`.
-  - [x] Updated `render.yaml` and `client/.env.example` for `COOKIE_SAMESITE=lax` + `VITE_API_BASE_URL=/api/v1`.
-  - [x] Updated `CheckoutPage.jsx` to redirect cleanly to `/login` if a 401 session expiration occurs.
-  - [x] Added automated tests for Vercel rewrite order, cookie paths/flags, `no-store` headers, and missing refresh cookie handling (`27/27` tests passing).
+- [x] **Production Same-Origin Proxy & Refresh Cookie Fix:**
+  - [x] Configured `client/vercel.json` with `/api/:path*` → `https://repforge-avl8.onrender.com/api/:path*` before SPA fallback.
+  - [x] Added `noStoreCache` (`Cache-Control: no-store, no-cache, must-revalidate, private`) on `/api/v1/auth`, `/users`, `/admin`, `/payments`, and `/memberships`.
+  - [x] Updated `render.yaml`, `client/.env.example`, and `DEPLOYMENT.md` with exact confirmed URLs (`https://repforge-rust.vercel.app` and `https://repforge-avl8.onrender.com`), `VITE_API_BASE_URL=/api/v1`, and `COOKIE_SAMESITE=lax`.
+  - [x] Verified `27/27` backend tests, `npm run check --prefix server`, `npm run lint`, and `npm run build`.
 
 ## Verification Status Summary
-- **Automated Checks:** `27/27` backend unit & API security tests pass; `npm run check --prefix server` passes; `npm run lint` (`0` errors, `2` pre-existing `react-refresh/only-export-components` warnings) and `npm run build` pass.
-- **Production Deployment:** Code pushed to GitHub `main`. Live Vercel/Render redeployment with the new proxy config is pending user dashboard update (Render & Vercel dashboards were not logged in during inspection).
+- **Repository & Automated Checks:** Complete and passing.
+- **Dashboard Configuration:** Pending user setting `VITE_API_BASE_URL=/api/v1` on Vercel and `CLIENT_URL=https://repforge-rust.vercel.app` + `COOKIE_SAMESITE=lax` on Render, followed by redeploying both services.

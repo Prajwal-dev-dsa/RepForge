@@ -185,7 +185,7 @@ test('Vercel config: client/vercel.json places /api/:path* proxy rewrite before 
   assert.equal(Array.isArray(config.rewrites), true);
   assert.equal(config.rewrites.length >= 2, true);
   assert.equal(config.rewrites[0].source, '/api/:path*');
-  assert.match(config.rewrites[0].destination, /\/api\/:path\*$/);
+  assert.equal(config.rewrites[0].destination, 'https://repforge-avl8.onrender.com/api/:path*');
   assert.equal(config.rewrites[1].source, '/(.*)');
   assert.equal(config.rewrites[1].destination, '/index.html');
 });
