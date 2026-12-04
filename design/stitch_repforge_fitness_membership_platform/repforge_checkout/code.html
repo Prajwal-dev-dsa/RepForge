@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout — RepForge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "surface-bright": "#363a3b",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "inverse-surface": "#e0e3e4",
+            "on-secondary-fixed": "#00210f",
+            "on-secondary-fixed-variant": "#00522d",
+            "on-surface-variant": "#c4c9b3",
+            "secondary-container": "#007b46",
+            "on-tertiary-fixed": "#0e1c2f",
+            "surface-container-low": "#181c1d",
+            "surface-dim": "#101415",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "secondary": "#76db9b",
+            "outline-variant": "#444938",
+            "on-error": "#690005",
+            "outline": "#8e937f",
+            "surface": "#101415",
+            "surface-container-lowest": "#0b0f10",
+            "tertiary-container": "#d5e3fe",
+            "error": "#ffb4ab",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#272b2c",
+            "on-tertiary-container": "#57657c",
+            "secondary-fixed": "#92f7b6",
+            "primary-fixed-dim": "#abd551",
+            "surface-container": "#1c2021",
+            "tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#b9c7e1",
+            "on-background": "#e0e3e4",
+            "inverse-primary": "#4b6700",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-tertiary": "#233145",
+            "on-primary-fixed-variant": "#374e00",
+            "on-secondary": "#00391e",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-secondary-container": "#a8ffc4",
+            "primary": "#ffffff",
+            "error-container": "#93000a",
+            "on-primary": "#253600",
+            "on-primary-container": "#506e00",
+            "surface-tint": "#abd551"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "headline-lg": [
+              "Space Grotesk"
+            ],
+            "display-lg": [
+              "Space Grotesk"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low dark:bg-surface-container-low w-full sticky top-0 z-40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-8 py-4">
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary font-bold tracking-tight flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="fitness_center">fitness_center</span>
+<span>RepForge</span>
+</a>
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg border border-outline-variant bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high hover:border-outline transition-all duration-200 active:scale-95" href="#">Login</a>
+<a class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed-dim transition-all duration-200 active:scale-95" href="#">Join Now</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 md:px-8 py-10 md:py-16">
+<!-- Page Header -->
+<div class="mb-8 md:mb-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="lock">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Secure Membership Checkout</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Complete Your Membership</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Review your plan details and proceed to secure payment.</p>
+</div>
+<!-- Two-Column Checkout Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Order Summary -->
+<section aria-labelledby="order-summary-heading" class="lg:col-span-7 bg-surface-container-high border border-outline-variant rounded-xl p-6 md:p-8">
+<div class="flex items-center justify-between pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary" id="order-summary-heading">Order Summary</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Membership plan &amp; billing overview</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md">Active Selection</span>
+</div>
+<!-- Plan Details -->
+<div class="py-6 space-y-4 border-b border-outline-variant">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-body-md text-body-md text-on-surface-variant">Selected Plan</span>
+<span class="font-title-md text-title-md text-primary">6 Months (Half Yearly)</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-body-md text-body-md text-on-surface-variant">Duration</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">6 Months (180 Days)</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-body-md text-body-md text-on-surface-variant">Payment Type</span>
+<span class="font-body-md text-body-md text-on-surface font-medium text-left sm:text-right">One-time payment (No automatic recurring billing)</span>
+</div>
+</div>
+<!-- User Details -->
+<div class="py-6 border-b border-outline-variant">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-4">User Details</h3>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="person">person</span>
+<span class="font-body-md text-body-md">Name</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Alex Mercer</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+<span class="font-body-md text-body-md">Email</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">alex@repforge.io</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span class="font-body-md text-body-md">Phone</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">+91 98765 43210</span>
+</div>
+</div>
+</div>
+<!-- Total Amount -->
+<div class="pt-6 flex items-center justify-between">
+<div>
+<span class="font-title-md text-title-md text-primary block">Total Amount</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Inclusive of all applicable taxes</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-primary-container tabular-nums">₹2,499</span>
+</div>
+</section>
+<!-- Right Column: Razorpay Checkout Launch Section -->
+<aside aria-labelledby="payment-launch-heading" class="lg:col-span-5 bg-surface-container-high border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-sm text-headline-sm text-primary" id="payment-launch-heading">Payment Gateway</h2>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-secondary text-[16px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm text-label-sm text-secondary">Secured by Razorpay</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            You will be redirected to Razorpay's encrypted checkout modal to complete your one-time payment of <span class="text-on-surface font-semibold">₹2,499</span>.
+          </p>
+<!-- Supported Payment Method Badges -->
+<div class="mb-8">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-3">Supported Payment Methods</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-lg text-label-lg text-on-surface">UPI</span>
+</div>
+<div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="credit_card">credit_card</span>
+<span class="font-label-lg text-label-lg text-on-surface">Credit/Debit Cards</span>
+</div>
+<div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="account_balance">account_balance</span>
+<span class="font-label-lg text-label-lg text-on-surface">Net Banking</span>
+</div>
+<div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-lg text-label-lg text-on-surface">Wallets</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<div>
+<button class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed-dim transition-all duration-200 active:scale-95" id="razorpay-cta" type="button">
+<span>Continue to Payment — ₹2,499</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="hidden mt-4 p-3 rounded-lg bg-surface-container-low border border-primary-container/40 text-center" id="payment-status">
+<p class="font-body-sm text-body-sm text-primary-container">Initializing secure Razorpay checkout...</p>
+</div>
+<div class="mt-4 flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="shield">shield</span>
+<span class="font-body-sm text-body-sm">256-bit SSL encrypted transaction</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low w-full mt-auto">
+<div class="w-full max-w-7xl mx-auto px-6 md:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-outline-variant dark:border-outline-variant">
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary font-bold tracking-tight flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="fitness_center">fitness_center</span>
+<span>RepForge</span>
+</a>
+<nav aria-label="Footer Navigation" class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Contact</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Terms and Conditions</a>
+</nav>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2025 RepForge. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+    document.getElementById('razorpay-cta').addEventListener('click', function () {
+      const statusEl = document.getElementById('payment-status');
+      statusEl.classList.remove('hidden');
+    });
+  </script>
+</body></html>

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RepForge — Admin Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "on-primary-container": "#506e00",
+            "surface-bright": "#363a3b",
+            "outline-variant": "#444938",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#374e00",
+            "surface-container-lowest": "#0b0f10",
+            "surface-container-high": "#272b2c",
+            "surface-tint": "#abd551",
+            "on-secondary-fixed": "#00210f",
+            "outline": "#8e937f",
+            "on-secondary": "#00391e",
+            "on-secondary-fixed-variant": "#00522d",
+            "inverse-surface": "#e0e3e4",
+            "on-error": "#690005",
+            "secondary-fixed": "#92f7b6",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "secondary-container": "#007b46",
+            "on-tertiary-container": "#57657c",
+            "surface-container": "#1c2021",
+            "inverse-primary": "#4b6700",
+            "primary-fixed-dim": "#abd551",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#233145",
+            "tertiary-container": "#d5e3fe",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-secondary-container": "#a8ffc4",
+            "surface": "#101415",
+            "on-background": "#e0e3e4",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "primary": "#ffffff",
+            "on-primary": "#253600",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-tertiary-fixed": "#0e1c2f",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary": "#76db9b",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "error-container": "#93000a",
+            "surface-dim": "#101415",
+            "on-surface-variant": "#c4c9b3",
+            "surface-container-low": "#181c1d",
+            "tertiary-fixed-dim": "#b9c7e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-md": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "display-lg": [
+              "Space Grotesk"
+            ],
+            "headline-lg": [
+              "Space Grotesk"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "body-lg": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom subtle scrollbar for dark operational UI */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101415;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #313536;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #444938;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary">
+<div class="min-h-screen flex flex-col lg:flex-row">
+<!-- Mobile Top Bar (visible on < lg) -->
+<header class="lg:hidden flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">RepForge</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary-container">ADMIN PORTAL</span>
+</div>
+</div>
+<button class="p-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:text-primary-container transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Left Admin Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-200 ease-out" id="admin-sidebar">
+<div>
+<!-- Brand Header -->
+<div class="px-6 py-6 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">RepForge</div>
+<span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary-container">ADMIN PORTAL</span>
+</div>
+</div>
+<button class="lg:hidden p-1 text-on-surface-variant hover:text-on-surface" id="close-sidebar-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Admin Navigation" class="p-4 space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">card_membership</span>
+<span>Membership Plans</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout & Operator Info -->
+<div class="p-4 border-t border-outline-variant space-y-3">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container border border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-primary-container font-label-md text-label-md">
+            AK
+          </div>
+<div class="min-w-0 flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Arjun Kapoor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Head of Operations</p>
+</div>
+</div>
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-error hover:bg-error-container/30 font-label-lg text-label-lg transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<!-- Backdrop for mobile sidebar -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 z-30 hidden lg:hidden" id="sidebar-backdrop"></div>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-7xl mx-auto w-full">
+<!-- Main Content Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Admin Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time operational metrics, membership velocity, and revenue performance.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Date Range Filter -->
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">calendar_today</span>
+<select aria-label="Date range filter" class="pl-9 pr-8 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-label-lg text-label-lg focus:outline-none focus:border-primary-container transition-colors cursor-pointer appearance-none" id="date-range-select">
+<option value="30d">Last 30 Days</option>
+<option value="90d">Last 90 Days</option>
+<option selected="" value="12m">Last 12 Months</option>
+<option value="ytd">Year to Date</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Export Report Secondary Button -->
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-outline font-label-lg text-label-lg transition-all duration-150 active:scale-95" id="export-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+<!-- Top Row: 4 Statistics Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6 mb-6">
+<!-- Card 1: Total Members -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 hover:border-outline transition-colors">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Total Members</span>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary tabular-nums">1,284</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              +8.4%
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+<!-- Card 2: Active Members -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 hover:border-outline transition-colors">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Active Members</span>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary tabular-nums">942</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              73.4%
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">retention rate</span>
+</div>
+</div>
+<!-- Card 3: Expired Memberships -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 hover:border-outline transition-colors">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Expired Memberships</span>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">event_busy</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary tabular-nums">118</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+              9.2%
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">needs renewal</span>
+</div>
+</div>
+<!-- Card 4: Total Revenue -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 hover:border-primary-container/60 transition-colors">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Total Revenue</span>
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary tabular-nums">₹28,45,000</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              +14.2%
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last period</span>
+</div>
+</div>
+</section>
+<!-- Middle Row: 2 Analytics Charts Side-by-Side -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 mb-6">
+<!-- Chart 1: Membership Analytics (Monthly Signups Bar Chart in #C7F36B / primary-container) -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Membership Analytics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Monthly new member signups</p>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-primary-container tabular-nums">+148</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">THIS MONTH</p>
+</div>
+</div>
+<!-- Interactive Bar Chart -->
+<div class="relative h-56 flex items-end justify-between gap-2 pt-6 pb-2 border-b border-outline-variant" id="membership-chart">
+<!-- Grid lines -->
+<div class="absolute inset-x-0 top-6 bottom-2 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-outline-variant/40 w-full"></div>
+<div class="border-t border-outline-variant/40 w-full"></div>
+<div class="border-t border-outline-variant/40 w-full"></div>
+</div>
+<!-- Bars injected by JS for clean precision & hover tooltips -->
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-sm text-label-sm pt-2.5 px-1" id="membership-chart-labels"></div>
+</div>
+<!-- Chart 2: Revenue Analytics (Monthly Revenue Area Chart) -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Revenue Analytics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Monthly recurring &amp; plan revenue (INR)</p>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-secondary tabular-nums">₹3,12,000</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PEAK MONTH</p>
+</div>
+</div>
+<!-- Area Chart SVG -->
+<div class="relative h-56 w-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 600 200">
+<defs>
+<lineargradient id="revenueAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#c6f26a" stop-opacity="0.32"></stop>
+<stop offset="100%" stop-color="#c6f26a" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal grid lines -->
+<line stroke="#444938" stroke-dasharray="4 4" stroke-opacity="0.4" x1="0" x2="600" y1="20" y2="20"></line>
+<line stroke="#444938" stroke-dasharray="4 4" stroke-opacity="0.4" x1="0" x2="600" y1="80" y2="80"></line>
+<line stroke="#444938" stroke-dasharray="4 4" stroke-opacity="0.4" x1="0" x2="600" y1="140" y2="140"></line>
+<line stroke="#444938" stroke-width="1" x1="0" x2="600" y1="198" y2="198"></line>
+<!-- Area fill -->
+<path d="M0,155 L54,142 L109,128 L163,134 L218,108 L272,96 L327,104 L381,78 L436,64 L490,72 L545,44 L600,32 L600,198 L0,198 Z" fill="url(#revenueAreaGrad)"></path>
+<!-- Line stroke -->
+<path d="M0,155 L54,142 L109,128 L163,134 L218,108 L272,96 L327,104 L381,78 L436,64 L490,72 L545,44 L600,32" fill="none" stroke="#c6f26a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Data points -->
+<circle cx="0" cy="155" fill="#1c2021" r="3.5" stroke="#c6f26a" stroke-width="2"></circle>
+<circle cx="109" cy="128" fill="#1c2021" r="3.5" stroke="#c6f26a" stroke-width="2"></circle>
+<circle cx="218" cy="108" fill="#1c2021" r="3.5" stroke="#c6f26a" stroke-width="2"></circle>
+<circle cx="327" cy="104" fill="#1c2021" r="3.5" stroke="#c6f26a" stroke-width="2"></circle>
+<circle cx="436" cy="64" fill="#1c2021" r="3.5" stroke="#c6f26a" stroke-width="2"></circle>
+<circle cx="545" cy="44" fill="#1c2021" r="3.5" stroke="#c6f26a" stroke-width="2"></circle>
+<circle cx="600" cy="32" fill="#c6f26a" r="5"></circle>
+</svg>
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-sm text-label-sm pt-2.5 px-1">
+<span>JAN</span>
+<span>MAR</span>
+<span>MAY</span>
+<span>JUL</span>
+<span>SEP</span>
+<span>NOV</span>
+<span>DEC</span>
+</div>
+</div>
+</section>
+<!-- Bottom Row: Membership Distribution + Recent Registrations & Recent Transactions -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
+<!-- Membership Distribution Breakdown (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Membership Distribution</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Active plans by duration</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">donut_large</span>
+</div>
+<div class="space-y-5">
+<!-- 1 Month -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-lg text-label-lg text-on-surface">1 Month Plan</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">226 (24%)</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+<div class="h-full rounded-full bg-outline" style="width: 24%;"></div>
+</div>
+</div>
+<!-- 6 Months -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-lg text-label-lg text-on-surface">6 Months Plan</span>
+<span class="font-label-md text-label-md text-secondary tabular-nums">358 (38%)</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 38%;"></div>
+</div>
+</div>
+<!-- 12 Months -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-lg text-label-lg text-on-surface">12 Months Plan</span>
+<span class="font-label-md text-label-md text-primary-container tabular-nums">358 (38%)</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 38%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Total Active Plans</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">942 Members</span>
+</div>
+</div>
+<!-- Recent Registrations & Recent Transactions (8 cols split into 2 compact lists) -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+<!-- Recent Registrations -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">Recent Registrations</h2>
+<a class="font-label-md text-label-md text-primary-container hover:underline" href="#">View all</a>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary shrink-0">RS</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Rohan Sharma</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">12 Months Pro • Today</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm shrink-0">Active</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary shrink-0">NV</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Neha Verma</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">6 Months • Yesterday</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm shrink-0">Active</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary shrink-0">KM</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Kabir Malhotra</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">1 Month • 2 days ago</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-sm text-label-sm shrink-0">Pending</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary shrink-0">AP</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Ananya Patel</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">12 Months Pro • 3 days ago</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm shrink-0">Active</span>
+</div>
+</div>
+</div>
+<!-- Recent Transactions -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">Recent Transactions</h2>
+<a class="font-label-md text-label-md text-primary-container hover:underline" href="#">View all</a>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">TXN-8942 • Rohan S.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">UPI • 12 Months Pro</p>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-lg text-label-lg text-primary tabular-nums">₹18,500</p>
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">Paid</span>
+</div>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">TXN-8941 • Neha V.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Card • 6 Months</p>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-lg text-label-lg text-primary tabular-nums">₹10,200</p>
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">Paid</span>
+</div>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">TXN-8940 • Vikram R.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Card • 1 Month</p>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-lg text-label-lg text-primary tabular-nums">₹2,200</p>
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm">Failed</span>
+</div>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">TXN-8939 • Ananya P.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">UPI • 12 Months Pro</p>
+</div>
+<div class="text-right shrink-0">
+<p class="font-label-lg text-label-lg text-primary tabular-nums">₹18,500</p>
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">Paid</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Toast Notification for Export Report -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high border border-primary-container text-on-surface shadow-lg" id="export-toast">
+<span class="material-symbols-outlined text-primary-container">check_circle</span>
+<span class="font-label-lg text-label-lg">Admin Overview report exported (CSV).</span>
+</div>
+<script>
+    // Mobile Sidebar Toggle
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    mobileMenuBtn?.addEventListener('click', openSidebar);
+    closeSidebarBtn?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    // Render Membership Analytics Bar Chart
+    const monthlySignups = [
+      { month: 'JAN', count: 68 },
+      { month: 'FEB', count: 74 },
+      { month: 'MAR', count: 92 },
+      { month: 'APR', count: 85 },
+      { month: 'MAY', count: 104 },
+      { month: 'JUN', count: 118 },
+      { month: 'JUL', count: 110 },
+      { month: 'AUG', count: 126 },
+      { month: 'SEP', count: 132 },
+      { month: 'OCT', count: 121 },
+      { month: 'NOV', count: 139 },
+      { month: 'DEC', count: 148 }
+    ];
+
+    const chartContainer = document.getElementById('membership-chart');
+    const labelsContainer = document.getElementById('membership-chart-labels');
+    const maxCount = Math.max(...monthlySignups.map(d => d.count));
+
+    monthlySignups.forEach((item, idx) => {
+      const heightPct = Math.round((item.count / maxCount) * 100);
+      const isCurrent = idx === monthlySignups.length - 1;
+
+      const barWrapper = document.createElement('div');
+      barWrapper.className = 'relative z-10 flex-1 flex flex-col items-center justify-end h-full group';
+
+      const tooltip = document.createElement('div');
+      tooltip.className = 'opacity-0 group-hover:opacity-100 transition-opacity duration-150 mb-1.5 px-2 py-0.5 rounded bg-surface-container-highest border border-outline-variant font-label-sm text-label-sm text-primary tabular-nums pointer-events-none';
+      tooltip.textContent = item.count;
+
+      const bar = document.createElement('div');
+      bar.className = `w-full max-w-[22px] rounded-t transition-all duration-200 ${isCurrent ? 'bg-primary-container' : 'bg-primary-container/50 group-hover:bg-primary-container'}`;
+      bar.style.height = `${heightPct}%`;
+
+      barWrapper.appendChild(tooltip);
+      barWrapper.appendChild(bar);
+      chartContainer.appendChild(barWrapper);
+
+      const label = document.createElement('span');
+      label.className = isCurrent ? 'text-primary-container' : '';
+      label.textContent = item.month;
+      labelsContainer.appendChild(label);
+    });
+
+    // Export Report Toast
+    const exportBtn = document.getElementById('export-btn');
+    const exportToast = document.getElementById('export-toast');
+    exportBtn?.addEventListener('click', () => {
+      exportToast.classList.remove('hidden');
+      exportToast.classList.add('flex');
+      setTimeout(() => {
+        exportToast.classList.add('hidden');
+        exportToast.classList.remove('flex');
+      }, 3000);
+    });
+  </script>
+</body></html>

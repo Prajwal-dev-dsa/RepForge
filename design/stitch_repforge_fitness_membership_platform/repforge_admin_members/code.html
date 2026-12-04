@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RepForge Admin — Members Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "on-primary-container": "#506e00",
+            "surface-bright": "#363a3b",
+            "outline-variant": "#444938",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#374e00",
+            "surface-container-lowest": "#0b0f10",
+            "surface-container-high": "#272b2c",
+            "surface-tint": "#abd551",
+            "on-secondary-fixed": "#00210f",
+            "outline": "#8e937f",
+            "on-secondary": "#00391e",
+            "on-secondary-fixed-variant": "#00522d",
+            "inverse-surface": "#e0e3e4",
+            "on-error": "#690005",
+            "secondary-fixed": "#92f7b6",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "secondary-container": "#007b46",
+            "on-tertiary-container": "#57657c",
+            "surface-container": "#1c2021",
+            "inverse-primary": "#4b6700",
+            "primary-fixed-dim": "#abd551",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#233145",
+            "tertiary-container": "#d5e3fe",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-secondary-container": "#a8ffc4",
+            "surface": "#101415",
+            "on-background": "#e0e3e4",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "primary": "#ffffff",
+            "on-primary": "#253600",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-tertiary-fixed": "#0e1c2f",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary": "#76db9b",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "error-container": "#93000a",
+            "surface-dim": "#101415",
+            "on-surface-variant": "#c4c9b3",
+            "surface-container-low": "#181c1d",
+            "tertiary-fixed-dim": "#b9c7e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary">
+<div class="min-h-screen flex flex-col lg:flex-row">
+<!-- Mobile Header -->
+<header class="lg:hidden flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">fitness_center</span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">RepForge</span>
+</div>
+<button aria-label="Toggle navigation" class="p-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Left Admin Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out shrink-0" id="admin-sidebar">
+<div>
+<!-- Brand Logo -->
+<div class="px-6 py-6 flex items-center justify-between border-b border-outline-variant">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-primary block leading-none">RepForge</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ADMIN CONSOLE</span>
+</div>
+</div>
+<button class="lg:hidden text-on-surface-variant hover:text-on-surface" id="close-sidebar-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Admin Navigation" class="p-4 space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">card_membership</span>
+<span>Membership Plans</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Admin Profile & Logout -->
+<div class="p-4 border-t border-outline-variant space-y-3">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary-container">
+            JD
+          </div>
+<div class="min-w-0 flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Jordan Vance</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Head Administrator</p>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-error hover:bg-error-container/20 transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 bg-background">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6">
+<!-- Main Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Members Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Monitor active gym memberships, upcoming renewals, and athlete profiles.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed-dim active:scale-95 transition-all cursor-pointer shrink-0" id="add-member-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>+ Add Member</span>
+</button>
+</div>
+<!-- Bento KPI Summary Strip -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Members</p>
+<p class="font-headline-md text-headline-md text-primary mt-2 tabular-nums">1,248</p>
+<p class="font-body-sm text-body-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+4.2% this month</span>
+</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Active Members</p>
+<p class="font-headline-md text-headline-md text-primary mt-2 tabular-nums">1,084</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">86.8% retention rate</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 border border-secondary/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Expiring Soon</p>
+<p class="font-headline-md text-headline-md text-primary mt-2 tabular-nums">42</p>
+<p class="font-body-sm text-body-sm text-primary-container mt-1">Within next 7 days</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Expired</p>
+<p class="font-headline-md text-headline-md text-primary mt-2 tabular-nums">122</p>
+<p class="font-body-sm text-body-sm text-error mt-1">Requires follow-up</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-error-container/20 border border-error/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">error_outline</span>
+</div>
+</div>
+</section>
+<!-- Search and Filter Bar -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-4">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+<!-- Search Input -->
+<div class="md:col-span-6 relative">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="search-input" placeholder="Search by name or email..." type="text"/>
+</div>
+<!-- Plan Filter Dropdown -->
+<div class="md:col-span-3">
+<select aria-label="Filter by Membership Plan" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="plan-filter">
+<option value="All">All Plans</option>
+<option value="1 Month">1 Month</option>
+<option value="6 Months">6 Months</option>
+<option value="12 Months">12 Months</option>
+</select>
+</div>
+<!-- Status Filter Dropdown -->
+<div class="md:col-span-3">
+<select aria-label="Filter by Membership Status" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="status-filter">
+<option value="All">All Statuses</option>
+<option value="Active">Active</option>
+<option value="Expiring Soon">Expiring Soon</option>
+<option value="Expired">Expired</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Full-Width Data Table -->
+<section class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Member Name</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Email</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Membership Plan</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Membership Status</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Joining Date</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Expiry Date</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant text-right whitespace-nowrap">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="members-table-body">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-12 px-6 text-center" id="empty-state">
+<span class="material-symbols-outlined text-[40px] text-on-surface-variant mb-2">person_search</span>
+<p class="font-title-md text-title-md text-on-surface">No members match your filters</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Try adjusting your search query, plan, or status filter.</p>
+</div>
+<!-- Pagination Footer -->
+<div class="px-5 py-4 bg-surface-container-low border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="pagination-info">
+              Showing <span class="text-on-surface font-label-md">1</span> to <span class="text-on-surface font-label-md">5</span> of <span class="text-on-surface font-label-md">5</span> members
+            </p>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors font-label-md text-label-md disabled:opacity-40" disabled="" type="button">
+                Previous
+              </button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center" type="button">
+                1
+              </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors font-label-md text-label-md flex items-center justify-center" type="button">
+                2
+              </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors font-label-md text-label-md flex items-center justify-center" type="button">
+                3
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors font-label-md text-label-md" type="button">
+                Next
+              </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Add / Edit Member Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-surface-container-lowest/80" id="member-modal">
+<div class="w-full max-w-md bg-surface-container border border-outline-variant rounded-xl shadow-2xl overflow-hidden">
+<div class="px-6 py-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary" id="modal-title">Add New Member</h2>
+<button class="text-on-surface-variant hover:text-on-surface" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-6 space-y-4" id="member-form">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="member-name">Full Name</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-primary-container" id="member-name" placeholder="e.g. Jordan Blake" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="member-email">Email Address</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-primary-container" id="member-email" placeholder="jordan.blake@example.com" required="" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="member-plan">Membership Plan</label>
+<select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container" id="member-plan">
+<option value="1 Month">1 Month</option>
+<option value="6 Months">6 Months</option>
+<option value="12 Months">12 Months</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="member-status">Status</label>
+<select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container" id="member-status">
+<option value="Active">Active</option>
+<option value="Expiring Soon">Expiring Soon</option>
+<option value="Expired">Expired</option>
+</select>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors" id="cancel-modal-btn" type="button">
+            Cancel
+          </button>
+<button class="px-5 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary-fixed-dim font-label-lg text-label-lg transition-colors" type="submit">
+            Save Member
+          </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const membersData = [
+      {
+        id: 1,
+        name: "Alex Mercer",
+        initials: "AM",
+        email: "alex.mercer@repforge.fit",
+        plan: "12 Months",
+        status: "Active",
+        joiningDate: "Jan 14, 2025",
+        expiryDate: "Jan 14, 2026"
+      },
+      {
+        id: 2,
+        name: "Priya Nair",
+        initials: "PN",
+        email: "priya.nair@athletix.io",
+        plan: "6 Months",
+        status: "Expiring Soon",
+        joiningDate: "Sep 20, 2024",
+        expiryDate: "Mar 20, 2025"
+      },
+      {
+        id: 3,
+        name: "Rohan Kulkarni",
+        initials: "RK",
+        email: "rohan.k@ironclad.co",
+        plan: "1 Month",
+        status: "Expired",
+        joiningDate: "Jan 05, 2025",
+        expiryDate: "Feb 05, 2025"
+      },
+      {
+        id: 4,
+        name: "Aarav Rao",
+        initials: "AR",
+        email: "aarav.rao@pulsefit.org",
+        plan: "12 Months",
+        status: "Active",
+        joiningDate: "Nov 02, 2024",
+        expiryDate: "Nov 02, 2025"
+      },
+      {
+        id: 5,
+        name: "Maya Lin",
+        initials: "ML",
+        email: "maya.lin@velocitygym.com",
+        plan: "6 Months",
+        status: "Active",
+        joiningDate: "Dec 11, 2024",
+        expiryDate: "Jun 11, 2025"
+      }
+    ];
+
+    const tableBody = document.getElementById("members-table-body");
+    const emptyState = document.getElementById("empty-state");
+    const searchInput = document.getElementById("search-input");
+    const planFilter = document.getElementById("plan-filter");
+    const statusFilter = document.getElementById("status-filter");
+    const paginationInfo = document.getElementById("pagination-info");
+
+    function getStatusBadge(status) {
+      if (status === "Active") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/20 border border-secondary/30 text-secondary font-label-md text-label-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Active
+        </span>`;
+      }
+      if (status === "Expiring Soon") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary-container font-label-md text-label-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          Expiring Soon
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/20 border border-error/30 text-error font-label-md text-label-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+        Expired
+      </span>`;
+    }
+
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedPlan = planFilter.value;
+      const selectedStatus = statusFilter.value;
+
+      const filtered = membersData.filter(member => {
+        const matchesQuery =
+          member.name.toLowerCase().includes(query) ||
+          member.email.toLowerCase().includes(query);
+        const matchesPlan = selectedPlan === "All" || member.plan === selectedPlan;
+        const matchesStatus = selectedStatus === "All" || member.status === selectedStatus;
+        return matchesQuery && matchesPlan && matchesStatus;
+      });
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        paginationInfo.innerHTML = `Showing <span class="text-on-surface font-label-md">0</span> of <span class="text-on-surface font-label-md">${membersData.length}</span> members`;
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      paginationInfo.innerHTML = `Showing <span class="text-on-surface font-label-md">1</span> to <span class="text-on-surface font-label-md">${filtered.length}</span> of <span class="text-on-surface font-label-md">${membersData.length}</span> members`;
+
+      tableBody.innerHTML = filtered.map(member => `
+        <tr class="hover:bg-surface-container-high/60 transition-colors">
+          <td class="py-4 px-5 whitespace-nowrap">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary-container shrink-0">
+                ${member.initials}
+              </div>
+              <span class="font-title-md text-title-md text-on-surface">${member.name}</span>
+            </div>
+          </td>
+          <td class="py-4 px-5 whitespace-nowrap font-body-md text-body-md text-on-surface-variant">
+            ${member.email}
+          </td>
+          <td class="py-4 px-5 whitespace-nowrap">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface">
+              ${member.plan}
+            </span>
+          </td>
+          <td class="py-4 px-5 whitespace-nowrap">
+            ${getStatusBadge(member.status)}
+          </td>
+          <td class="py-4 px-5 whitespace-nowrap font-body-md text-body-md text-on-surface-variant tabular-nums">
+            ${member.joiningDate}
+          </td>
+          <td class="py-4 px-5 whitespace-nowrap font-body-md text-body-md text-on-surface-variant tabular-nums">
+            ${member.expiryDate}
+          </td>
+          <td class="py-4 px-5 whitespace-nowrap text-right">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" class="px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors font-label-md text-label-md inline-flex items-center gap-1" title="View Member">
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+                <span>View</span>
+              </button>
+              <button type="button" class="px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors font-label-md text-label-md inline-flex items-center gap-1" title="Edit Member">
+                <span class="material-symbols-outlined text-[16px]">edit</span>
+                <span>Edit</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderTable);
+    planFilter.addEventListener("change", renderTable);
+    statusFilter.addEventListener("change", renderTable);
+
+    // Mobile Sidebar Toggle
+    const sidebar = document.getElementById("admin-sidebar");
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      sidebar.classList.remove("-translate-x-full");
+    });
+    document.getElementById("close-sidebar-btn").addEventListener("click", () => {
+      sidebar.classList.add("-translate-x-full");
+    });
+
+    // Modal Logic
+    const modal = document.getElementById("member-modal");
+    const addMemberBtn = document.getElementById("add-member-btn");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const cancelModalBtn = document.getElementById("cancel-modal-btn");
+    const memberForm = document.getElementById("member-form");
+
+    function openModal() {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      memberForm.reset();
+    }
+
+    addMemberBtn.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelModalBtn.addEventListener("click", closeModal);
+
+    memberForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("member-name").value.trim();
+      const email = document.getElementById("member-email").value.trim();
+      const plan = document.getElementById("member-plan").value;
+      const status = document.getElementById("member-status").value;
+
+      if (!name || !email) return;
+
+      const initials = name
+        .split(" ")
+        .map(part => part[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2);
+
+      membersData.unshift({
+        id: Date.now(),
+        name,
+        initials,
+        email,
+        plan,
+        status,
+        joiningDate: "Mar 10, 2025",
+        expiryDate: plan === "1 Month" ? "Apr 10, 2025" : plan === "6 Months" ? "Sep 10, 2025" : "Mar 10, 2026"
+      });
+
+      renderTable();
+      closeModal();
+    });
+
+    renderTable();
+  </script>
+</body></html>

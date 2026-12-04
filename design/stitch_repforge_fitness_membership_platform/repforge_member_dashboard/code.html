@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RepForge — Member Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "surface-bright": "#363a3b",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "inverse-surface": "#e0e3e4",
+            "on-secondary-fixed": "#00210f",
+            "on-secondary-fixed-variant": "#00522d",
+            "on-surface-variant": "#c4c9b3",
+            "secondary-container": "#007b46",
+            "on-tertiary-fixed": "#0e1c2f",
+            "surface-container-low": "#181c1d",
+            "surface-dim": "#101415",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "secondary": "#76db9b",
+            "outline-variant": "#444938",
+            "on-error": "#690005",
+            "outline": "#8e937f",
+            "surface": "#101415",
+            "surface-container-lowest": "#0b0f10",
+            "tertiary-container": "#d5e3fe",
+            "error": "#ffb4ab",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#272b2c",
+            "on-tertiary-container": "#57657c",
+            "secondary-fixed": "#92f7b6",
+            "primary-fixed-dim": "#abd551",
+            "surface-container": "#1c2021",
+            "tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#b9c7e1",
+            "on-background": "#e0e3e4",
+            "inverse-primary": "#4b6700",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-tertiary": "#233145",
+            "on-primary-fixed-variant": "#374e00",
+            "on-secondary": "#00391e",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-secondary-container": "#a8ffc4",
+            "primary": "#ffffff",
+            "error-container": "#93000a",
+            "on-primary": "#253600",
+            "on-primary-container": "#506e00",
+            "surface-tint": "#abd551"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sidebar-transition {
+      transition: width 220ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<div class="min-h-screen flex flex-col lg:flex-row">
+<!-- Mobile Header -->
+<header class="lg:hidden flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="p-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:border-outline transition-colors" id="mobileMenuBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">RepForge</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Active
+        </span>
+</div>
+</header>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 bg-surface-container-lowest/80 z-40 hidden lg:hidden" id="sidebarBackdrop"></div>
+<!-- Left Collapsible Sidebar -->
+<aside class="sidebar-transition fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 shrink-0" id="sidebar">
+<!-- Top Brand & Collapse Toggle -->
+<div>
+<div class="flex items-center justify-between px-5 py-5 border-b border-outline-variant">
+<a class="flex items-center gap-2.5 overflow-hidden" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed text-[20px]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<span class="sidebar-label font-headline-sm text-headline-sm text-primary tracking-tight whitespace-nowrap">RepForge</span>
+</a>
+<button aria-label="Collapse sidebar" class="hidden lg:inline-flex p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="collapseSidebarBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="collapseIcon">chevron_left</span>
+</button>
+<button aria-label="Close navigation" class="lg:hidden p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface" id="closeMobileBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Member navigation" class="p-3 space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="sidebar-label whitespace-nowrap">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">card_membership</span>
+<span class="sidebar-label whitespace-nowrap">My Membership</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">receipt_long</span>
+<span class="sidebar-label whitespace-nowrap">Payment History</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">person</span>
+<span class="sidebar-label whitespace-nowrap">My Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">settings</span>
+<span class="sidebar-label whitespace-nowrap">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="p-3 border-t border-outline-variant">
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container font-label-lg text-label-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px] shrink-0">logout</span>
+<span class="sidebar-label whitespace-nowrap">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6">
+<!-- Welcome Header -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<p class="font-label-md text-label-md text-primary-container tracking-widest mb-1">MEMBER PORTAL</p>
+<h1 class="font-display-lg-mobile sm:font-display-lg text-display-lg-mobile sm:text-display-lg text-primary tracking-tight">HELLO, ALEX MERCER</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Ready to get stronger today?</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-3.5 py-2 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">bolt</span>
+<span class="font-label-md text-label-md text-on-surface">Streak: <strong class="text-primary-container tabular-nums">14 Days</strong></span>
+</div>
+</div>
+</section>
+<!-- Prominent Membership Overview Card -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 lg:p-8">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-outline-variant">
+<div class="space-y-2">
+<div class="flex flex-wrap items-center gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Current Plan</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/30 border border-secondary/50 text-secondary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Active
+                </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">6 Months (Half Yearly)</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-left lg:text-right">
+<p class="font-label-md text-label-md text-on-surface-variant">Remaining Days</p>
+<p class="font-headline-md text-headline-md text-primary-container tabular-nums">142 Days Left</p>
+</div>
+</div>
+</div>
+<!-- Dates Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-6">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Purchase Date</p>
+<p class="font-title-md text-title-md text-on-surface tabular-nums">May 12, 2025</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Start Date</p>
+<p class="font-title-md text-title-md text-on-surface tabular-nums">May 12, 2025</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Expiry Date</p>
+<p class="font-title-md text-title-md text-on-surface tabular-nums">Nov 12, 2025</p>
+</div>
+</div>
+<!-- Sleek Progress Bar -->
+<div class="space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Membership Cycle Progress</span>
+<span class="font-label-md text-label-md text-primary-container tabular-nums">22% Elapsed · 142 Days Left</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden border border-outline-variant">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500" style="width: 22%;"></div>
+</div>
+</div>
+</section>
+<!-- 4-Card Quick Statistics Row -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Current Membership</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">verified</span>
+</div>
+<p class="font-headline-md text-headline-md text-primary tabular-nums">6 Months</p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Days Remaining</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">schedule</span>
+</div>
+<p class="font-headline-md text-headline-md text-primary tabular-nums">142</p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Memberships Purchased</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">loyalty</span>
+</div>
+<p class="font-headline-md text-headline-md text-primary tabular-nums">2</p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Amount Spent</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">payments</span>
+</div>
+<p class="font-headline-md text-headline-md text-primary tabular-nums">₹2,998</p>
+</div>
+</section>
+<!-- Two-Column Section: 2/3 Recent Payment Activity + 1/3 Quick Actions -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left 2/3: Recent Payment Activity Table -->
+<div class="lg:col-span-2 bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Recent Payment Activity</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Latest membership transactions and billing status</p>
+</div>
+<a class="font-label-md text-label-md text-primary-container hover:underline" href="#">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant">Transaction ID</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant">Plan</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant">Amount</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant">Payment Date</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface tabular-nums">#RF-89421</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">6 Months (Half Yearly)</td>
+<td class="px-6 py-4 font-label-lg text-label-lg text-primary tabular-nums">₹1,999</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">May 12, 2025</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Paid
+                      </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface tabular-nums">#RF-74108</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">3 Months (Quarterly)</td>
+<td class="px-6 py-4 font-label-lg text-label-lg text-primary tabular-nums">₹999</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">Feb 10, 2025</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Paid
+                      </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right 1/3: Quick Actions Panel -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between space-y-5">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Quick Actions</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Manage your plan and account details</p>
+</div>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-fixed font-label-lg text-label-lg transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">autorenew</span>
+                Renew Membership
+              </button>
+<button class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant hover:border-outline text-on-surface font-label-lg text-label-lg transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+                View Plans
+              </button>
+<button class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant hover:border-outline text-on-surface font-label-lg text-label-lg transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                View Payment History
+              </button>
+<button class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant hover:border-outline text-on-surface font-label-lg text-label-lg transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                Edit Profile
+              </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const collapseBtn = document.getElementById('collapseSidebarBtn');
+      const collapseIcon = document.getElementById('collapseIcon');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeMobileBtn = document.getElementById('closeMobileBtn');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const labels = document.querySelectorAll('.sidebar-label');
+
+      let isCollapsed = false;
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          isCollapsed = !isCollapsed;
+          sidebar.classList.toggle('w-64', !isCollapsed);
+          sidebar.classList.toggle('w-20', isCollapsed);
+          collapseIcon.textContent = isCollapsed ? 'chevron_right' : 'chevron_left';
+          labels.forEach((el) => {
+            el.classList.toggle('hidden', isCollapsed);
+          });
+        });
+      }
+
+      function openMobileMenu() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeMobileMenu() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
+    })();
+  </script>
+</body></html>

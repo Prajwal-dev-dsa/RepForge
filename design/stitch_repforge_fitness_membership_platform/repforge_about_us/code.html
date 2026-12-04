@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About RepForge | Strength, Discipline &amp; Performance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#57657c",
+            "surface": "#101415",
+            "secondary-fixed": "#92f7b6",
+            "surface-tint": "#abd551",
+            "tertiary": "#ffffff",
+            "primary-fixed-dim": "#abd551",
+            "surface-container-highest": "#313536",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "surface-container-high": "#272b2c",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#253600",
+            "inverse-primary": "#4b6700",
+            "tertiary-fixed-dim": "#b9c7e1",
+            "surface-container-lowest": "#0b0f10",
+            "surface-variant": "#313536",
+            "on-surface": "#e0e3e4",
+            "on-tertiary": "#233145",
+            "on-secondary-fixed-variant": "#00522d",
+            "on-primary-fixed": "#141f00",
+            "primary": "#ffffff",
+            "tertiary-container": "#d5e3fe",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "background": "#101415",
+            "secondary-fixed-dim": "#76db9b",
+            "error": "#ffb4ab",
+            "surface-bright": "#363a3b",
+            "secondary-container": "#007b46",
+            "inverse-on-surface": "#2d3132",
+            "outline": "#8e937f",
+            "primary-fixed": "#c6f26a",
+            "on-tertiary-fixed": "#0e1c2f",
+            "on-background": "#e0e3e4",
+            "primary-container": "#c6f26a",
+            "surface-container-low": "#181c1d",
+            "on-secondary": "#00391e",
+            "tertiary-fixed": "#d5e3fe",
+            "outline-variant": "#444938",
+            "surface-container": "#1c2021",
+            "surface-dim": "#101415",
+            "secondary": "#76db9b",
+            "on-surface-variant": "#c4c9b3",
+            "on-secondary-fixed": "#00210f",
+            "on-primary-container": "#506e00",
+            "on-primary-fixed-variant": "#374e00",
+            "on-secondary-container": "#a8ffc4",
+            "inverse-surface": "#e0e3e4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "headline-lg": [
+              "Space Grotesk"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "display-lg": [
+              "Space Grotesk"
+            ]
+          },
+          "fontSize": {
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-8 py-4">
+<a class="flex items-center gap-2.5 font-headline-sm text-headline-sm text-primary dark:text-primary tracking-tight" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
+<span>RepForge</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a aria-current="page" class="text-primary-container dark:text-primary-container font-label-lg text-label-lg border-b-2 border-primary-container dark:border-primary-container pb-1" href="#">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high hover:border-outline transition-colors duration-200 active:scale-95" href="#">Login</a>
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed-dim transition-colors duration-200 active:scale-95" href="#">Join Now</a>
+</div>
+</div>
+</header>
+<main>
+<!-- 1. About RepForge Hero Section -->
+<section class="relative overflow-hidden border-b border-outline-variant bg-surface">
+<div class="max-w-7xl mx-auto px-6 md:px-8 py-16 lg:py-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">About RepForge</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary">
+              Built for relentless progress, engineered for strength.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              RepForge is a performance-driven training facility where disciplined programming, Olympic-grade equipment, and a focused community converge. We strip away distractions so every rep counts.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed-dim transition-colors duration-200 active:scale-95" href="#story">
+<span>Explore Our Story</span>
+<span class="material-symbols-outlined text-on-primary-fixed text-[18px]">arrow_downward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high hover:border-outline transition-colors duration-200" href="#facilities">
+<span>Tour the Facility</span>
+</a>
+</div>
+<!-- Key Metrics Strip -->
+<div class="grid grid-cols-3 gap-6 pt-8 border-t border-outline-variant">
+<div>
+<p class="font-headline-lg text-headline-lg text-primary-container">18,000</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sq. Ft. Training Floor</p>
+</div>
+<div>
+<p class="font-headline-lg text-headline-lg text-primary">24/7</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Member Keycard Access</p>
+</div>
+<div>
+<p class="font-headline-lg text-headline-lg text-primary">14+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Certified Coaches</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6">
+<div class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container-high aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="A wide editorial photograph of a modern, high-contrast strength training gym interior with matte black power racks, calibrated Olympic barbells, and dark rubber flooring. Subtle overhead linear LED lighting casts dramatic shadows across the charcoal-slate architecture, punctuated by crisp electric lime accent markers on the lifting platforms. The atmosphere is focused, disciplined, and athletic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN-uuoyiOBAeeDnur4jmYjkNHc6HNlzRziANxukT_WnKcxdC2Oadej3SLiJaMhgVU1XWxnmLK_uITvHDFt9SCXL7iBUq1YaB8EWvxRDmiMhsTB4qZvbxtowkELj90ujI8WGSPRp6QMVpbKZm3c8R-bZ2fd-v4nQ2NooPJPYDRlV_MJXlLXvzAj8HYmX6xpLWtmg6w1Y8FPve9rGocNsIc_5Yk61BGmCuDUt8iIsA"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Our Story (Alternating: Image Left, Text Right) -->
+<section class="py-20 lg:py-28 border-b border-outline-variant bg-surface-container-low" id="story">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<div class="lg:col-span-6">
+<div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-high aspect-[16/11]">
+<img class="w-full h-full object-cover" data-alt="An atmospheric close-up photograph of a chalk-dusted steel barbell loaded with calibrated competition weight plates inside a dimly lit strength studio. Deep charcoal-slate tones dominate the background while sharp directional studio lighting highlights the knurling texture and subtle electric lime branding accents, conveying raw physical intensity and craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfPaxpJvBPCnc1gsNM9P1NCRtMflwhAwFI0I5jIcA2n4DsyUUYM9yuu3igjm6FakMd9wVIxe_xvJp5orl0SZRGUu-dmML6Uj_BFnVctY0MlIaAtuJ7zz6yPERR8cYQRuNM2DpnImlBwMrApYhNIpAhdmb-Ue-c148fDI-DyeTh8y7gnexYLLtbZNgQdEA2nUJlPVWmvuOg_mCKyuJAAZ1n4gyEYoBZpspR2yDiqg"/>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-6">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">01 / Our Story</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+              Born from frustration with commercial fitness clutter.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              Founded in 2019 by former collegiate strength coaches and competitive powerlifters, RepForge started in a 3,000-square-foot warehouse with six squat racks and a simple conviction: serious training deserves a serious environment.
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              We grew tired of overcrowded commercial gyms filled with underutilized machines, inconsistent coaching, and zero accountability. Today, RepForge stands as a premier strength and conditioning sanctuary—built around measurable progression, durable iron, and a culture that respects the work.
+            </p>
+<div class="pt-2 flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">verified</span>
+<span class="font-label-lg text-label-lg">Founded 2019</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">groups</span>
+<span class="font-label-lg text-label-lg">1,200+ Active Athletes</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Our Mission and Vision -->
+<section class="py-20 lg:py-28 border-b border-outline-variant bg-surface">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="max-w-2xl mb-12 space-y-3">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">02 / Purpose &amp; Direction</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Our Mission and Vision</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Every square foot of RepForge is designed around two guiding commitments.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Mission Card -->
+<div class="rounded-xl bg-surface-container-high border border-outline-variant p-8 space-y-5 hover:border-outline transition-colors duration-200">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[24px]">target</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Our Mission</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              To empower everyday athletes and dedicated lifters with structured programming, world-class strength equipment, and evidence-based coaching—transforming raw effort into measurable, lifelong capability.
+            </p>
+</div>
+<!-- Vision Card -->
+<div class="rounded-xl bg-surface-container-high border border-outline-variant p-8 space-y-5 hover:border-outline transition-colors duration-200">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[24px]">visibility</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Our Vision</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              To set the benchmark for modern performance gyms—a network of distraction-free training hubs where technology, biomechanics, and disciplined community elevate human potential.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Our Fitness Philosophy (Alternating: Text Left, Image Right) -->
+<section class="py-20 lg:py-28 border-b border-outline-variant bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">03 / Philosophy</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+              Consistency over intensity. Precision over noise.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              We don't believe in random workouts or chasing exhaustion for its own sake. True athletic development is built on progressive overload, movement quality, and deliberate recovery.
+            </p>
+<div class="space-y-4 pt-2">
+<div class="flex items-start gap-4 p-4 rounded-lg bg-surface-container border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-[22px] mt-0.5">monitoring</span>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Measurable Progression</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Every training block tracks volume, velocity, and RPE so you never guess your next target.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-lg bg-surface-container border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-[22px] mt-0.5">accessibility_new</span>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Biomechanics First</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Sound mechanics unlock heavier loads and keep your joints resilient year after year.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 order-1 lg:order-2">
+<div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-high aspect-[16/11]">
+<img class="w-full h-full object-cover" data-alt="An athletic strength athlete performing a heavy deadlift on a matte black lifting platform in a sleek, minimalist dark-mode gym. Crisp side lighting accentuates muscular focus and form, with deep charcoal-slate walls and subtle electric lime accents in the background, capturing discipline and controlled power." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8zlo7blNv9hbZrEjiasC061dy6ky2kqJ4h9VVwklSmRVUL0areQSrQ5W2YRz0jqgu2CAF88tohiptjh9LY_QxXhoBYMIOsQYzDaPOQhvL7jexvnow1J9F316IYu_tG1Ga6xLcjMUP_ixF0-EzZT2cEgJ4H3CAzGn27zpRH6r3v82k12Ll2HW824cpK9VxWDqN2Tt7MKe6I9sW8rKAbp2-0N1eBso5hPhWEMT9IA"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Our Gym Facilities (Alternating: Image Left, Text Right) -->
+<section class="py-20 lg:py-28 border-b border-outline-variant bg-surface" id="facilities">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<div class="lg:col-span-6">
+<div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-high aspect-[16/11]">
+<img class="w-full h-full object-cover" data-alt="A spacious, impeccably organized strength and conditioning turf zone inside a modern dark-toned gym. Matte black sleds, kettlebell racks, and competition plyo boxes sit on dark charcoal turf under clean architectural lighting with subtle electric lime lane markings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKgdLQvUWxo-4eFJRoMlhyOu2dYzNGK0x6h_taLdRtwFZUYg0xBHedLC8CKD9Y066voGBj0aSvVrmns7433H15MWE4sPM5fRGvhHNludiYUSX4nASRWIYd6yes2fSnmRLFmaD1hvNA4meicl2WO9R56lUyeUhaKZ6O4iSXq1GgyRPnBtY0HwCoZoo8pzCI4T727LEsXU4TroviufFSXlkNce4gi3HmSlzpKRCnYg"/>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-6">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">04 / The Space</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+              18,000 sq. ft. of purpose-built training zones.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              Our floor is divided into specialized zones to eliminate bottlenecks and support every phase of your session—from heavy compound lifts to metabolic conditioning and recovery.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant">
+<p class="font-title-md text-title-md text-primary">12 Competition Racks</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Calibrated kilo &amp; pound plates with deadlift platforms.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant">
+<p class="font-title-md text-title-md text-primary">40m Conditioning Turf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Prowler sleds, yoke carries, and Concept2 ergs.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant">
+<p class="font-title-md text-title-md text-primary">Plate-Loaded Iso Zone</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Biomechanically dialed machines for targeted hypertrophy.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant">
+<p class="font-title-md text-title-md text-primary">Recovery Suite</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Infrared sauna, cold plunge, and mobility stations.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Our Training Approach (Alternating: Text Left, Image Right) -->
+<section class="py-20 lg:py-28 border-b border-outline-variant bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">05 / Methodology</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+              Structured periodization, tailored to your goals.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              Whether you're preparing for a powerlifting meet, building lean muscle, or improving athletic work capacity, our coaching team bridges science and grit.
+            </p>
+<ul class="space-y-3 pt-2">
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+<span class="font-body-md text-body-md">12-week progressive mesocycles with built-in deloads</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+<span class="font-body-md text-body-md">Comprehensive 1-on-1 movement &amp; strength assessment at onboarding</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+<span class="font-body-md text-body-md">Integrated digital workout logging and velocity tracking</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-6 order-1 lg:order-2">
+<div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-high aspect-[16/11]">
+<img class="w-full h-full object-cover" data-alt="A certified strength coach in dark athletic apparel reviewing a digital tablet with an athlete beside a squat rack in a modern charcoal-slate gym. Clean overhead lighting and subtle electric lime interface accents on the tablet highlight a data-driven, collaborative coaching environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3OtBpoKxIbLvc6eLDDb24NHVEaYwYZWMKkQDSRVoSpj-Tf7riP-z7q63-9Z6VAGfwgcIv3LjJ97dwfNJbjp_BkCV7ELN5gE06ummEKrA6WnaYAz3V2i6vXhnHm0aEeSwkmweMKg26xAAO8obYuaGeYuRWZHJQvuTQVWg_9bEwZtFuTpjGmCFfPqTXOCQplOUtWqtKPcH_cHrVB9By5QiZXTXDdWOOusF_SFvclQ"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Why Members Choose Us -->
+<section class="py-20 lg:py-28 border-b border-outline-variant bg-surface">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div class="space-y-3 max-w-2xl">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">06 / The RepForge Standard</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Why Members Choose Us</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            We cap our total membership to guarantee zero wait times on racks and an uncrowded training floor.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="rounded-xl bg-surface-container-high border border-outline-variant p-7 space-y-4">
+<span class="material-symbols-outlined text-primary-container text-[28px]">schedule</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Capped Membership</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Never wait 20 minutes for a bench or squat rack. Our strict member cap keeps the floor open even during peak hours.
+            </p>
+</div>
+<div class="rounded-xl bg-surface-container-high border border-outline-variant p-7 space-y-4">
+<span class="material-symbols-outlined text-primary-container text-[28px]">fitness_center</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Pro-Grade Iron</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Eleiko, Rogue, and Prime Fitness equipment maintained daily—because precision hardware elevates every rep.
+            </p>
+</div>
+<div class="rounded-xl bg-surface-container-high border border-outline-variant p-7 space-y-4">
+<span class="material-symbols-outlined text-primary-container text-[28px]">psychology</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Focused Culture</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Train alongside people who show up with intent, respect the space, and push each other to hit new PRs.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Join RepForge CTA Banner -->
+<section class="py-20 lg:py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="rounded-xl bg-surface-container-high border border-outline-variant p-8 md:p-12 lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+<div class="space-y-4 max-w-2xl">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">Start Your Block</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+              Ready to train with purpose?
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              Book a complimentary facility tour and 1-on-1 movement assessment, or claim your membership spot today.
+            </p>
+</div>
+<div class="flex flex-wrap items-center gap-4 shrink-0">
+<a class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed-dim transition-colors duration-200 active:scale-95" href="#">
+              Join RepForge
+            </a>
+<a class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:bg-surface-container hover:border-outline transition-colors duration-200" href="#">
+              Schedule a Tour
+            </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant">
+<div class="w-full max-w-7xl mx-auto px-6 md:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-outline-variant">
+<div class="space-y-2">
+<a class="flex items-center gap-2.5 font-headline-sm text-headline-sm text-primary dark:text-primary" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
+<span>RepForge</span>
+</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Strength, conditioning, and measurable progression.</p>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a class="text-primary-container dark:text-primary-container font-label-lg text-label-lg" href="#">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Contact</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Terms and Conditions</a>
+</nav>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 RepForge. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

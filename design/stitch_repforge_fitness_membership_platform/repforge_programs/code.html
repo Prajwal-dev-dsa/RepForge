@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Programs — RepForge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#57657c",
+            "surface": "#101415",
+            "secondary-fixed": "#92f7b6",
+            "surface-tint": "#abd551",
+            "tertiary": "#ffffff",
+            "primary-fixed-dim": "#abd551",
+            "surface-container-highest": "#313536",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "surface-container-high": "#272b2c",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#253600",
+            "inverse-primary": "#4b6700",
+            "tertiary-fixed-dim": "#b9c7e1",
+            "surface-container-lowest": "#0b0f10",
+            "surface-variant": "#313536",
+            "on-surface": "#e0e3e4",
+            "on-tertiary": "#233145",
+            "on-secondary-fixed-variant": "#00522d",
+            "on-primary-fixed": "#141f00",
+            "primary": "#ffffff",
+            "tertiary-container": "#d5e3fe",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "background": "#101415",
+            "secondary-fixed-dim": "#76db9b",
+            "error": "#ffb4ab",
+            "surface-bright": "#363a3b",
+            "secondary-container": "#007b46",
+            "inverse-on-surface": "#2d3132",
+            "outline": "#8e937f",
+            "primary-fixed": "#c6f26a",
+            "on-tertiary-fixed": "#0e1c2f",
+            "on-background": "#e0e3e4",
+            "primary-container": "#c6f26a",
+            "surface-container-low": "#181c1d",
+            "on-secondary": "#00391e",
+            "tertiary-fixed": "#d5e3fe",
+            "outline-variant": "#444938",
+            "surface-container": "#1c2021",
+            "surface-dim": "#101415",
+            "secondary": "#76db9b",
+            "on-surface-variant": "#c4c9b3",
+            "on-secondary-fixed": "#00210f",
+            "on-primary-container": "#506e00",
+            "on-primary-fixed-variant": "#374e00",
+            "on-secondary-container": "#a8ffc4",
+            "inverse-surface": "#e0e3e4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-8 py-4">
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary tracking-tight flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="fitness_center">fitness_center</span>
+<span>RepForge</span>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">About</a>
+<a class="text-primary-container dark:text-primary-container font-label-lg text-label-lg border-b-2 border-primary-container dark:border-primary-container pb-1 hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-3">
+<a class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high hover:border-outline transition-all duration-200 active:scale-95" href="#">Login</a>
+<a class="px-5 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed-dim transition-all duration-200 active:scale-95" href="#">Join Now</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Header -->
+<section class="relative border-b border-outline-variant bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 md:px-8 py-16 lg:py-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+<div class="lg:col-span-8 space-y-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Structured Training Systems</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface">
+              Training Programs Built for Measurable Progress.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+              Every RepForge program follows progressive overload, coached movement standards, and structured periodization. Select a training track aligned with your current capacity and long-term goals.
+            </p>
+</div>
+<div class="lg:col-span-4 grid grid-cols-2 gap-4">
+<div class="p-5 rounded-xl bg-surface-container border border-outline-variant">
+<div class="font-headline-lg text-headline-lg text-primary-container">6</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Core Training Tracks</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container border border-outline-variant">
+<div class="font-headline-lg text-headline-lg text-on-surface">12-Wk</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Periodized Cycles</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6-Card Program Grid -->
+<section class="max-w-7xl mx-auto px-6 md:px-8 py-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Available Training Categories</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+            Explore our six foundational disciplines. Select any program to inspect its full curriculum below.
+          </p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: Strength Training -->
+<article class="group flex flex-col rounded-xl bg-surface-container border border-outline-variant hover:border-primary-container transition-colors duration-200 overflow-hidden">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An athlete preparing to lift a loaded barbell in a dark, minimalist strength training facility. Dramatic overhead directional lighting illuminates chalk dust in the air against deep charcoal-slate concrete walls. Subtle electric lime accents on the gym rack frame the scene, conveying raw focus, discipline, and high-performance athletic intensity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsKXvDcmtTFY04WB1RryYqcpLrxtLqPAvhOZa_9uzZM90mhmBOmONnoqNA_b4lFIQrkmCB1hRgpO9nU0rbERlghKBbhxabcSS9QavfrTiYkLj9T7aJOqlkCi2otLlLhYaSwEt437zSV4qAC9VdkdMIhHRGsrdvVFGcCSmYlOmI4bCOtWhkluVTYB9OF1Z0KvSW9TkxUGp7dWBmtRvGTqzX2Z81ugFlPAyUERoBfw"/>
+</div>
+<div class="flex flex-col flex-1 p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Strength Training</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Barbell and compound movement programming focused on maximal force production and technical efficiency.
+            </p>
+<ul class="mt-5 space-y-2.5 flex-1">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Progressive overload on squat, bench, deadlift, and press</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Percentage-based and RPE load management</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Accessory work for joint stability and weak points</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-3 px-4 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary hover:border-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" onclick="selectProgram('strength')" type="button">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Weight Loss -->
+<article class="group flex flex-col rounded-xl bg-surface-container border border-outline-variant hover:border-primary-container transition-colors duration-200 overflow-hidden">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A focused athlete performing kettlebell swings in a modern dark-toned conditioning studio. Deep charcoal-slate flooring and matte black equipment create a clean, distraction-free environment. Crisp directional lighting highlights athletic posture and movement, accented by subtle electric lime markers on the turf." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADEvptN-PvRFNQFAU_M0h_vtZ6vEv5lC82DyoDGP-Br4YLjELGNcnWPHD9tZMYlvXm1RnFPe8Exvg3N2VYwBZQeImGTOFLYQTYLJyyNSIXo1ZBHuv8SX-W7JR4T0FXcy7gyQxFkL9dZofrf9pIi7r0B7sRH8O7t3P4PJAJb_T5ViB6_d4aiVkYUoNCOZ0OfOKRYymGi2HhwvyZuOx1oinhAhh4AH-gybw5-j4bRw"/>
+</div>
+<div class="flex flex-col flex-1 p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Weight Loss</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Structured metabolic conditioning paired with resistance training to support sustainable body composition changes.
+            </p>
+<ul class="mt-5 space-y-2.5 flex-1">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Full-body resistance circuits to preserve lean mass</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Scalable aerobic and anaerobic energy system work</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Consistent weekly volume tracking and recovery pacing</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-3 px-4 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary hover:border-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" onclick="selectProgram('weight-loss')" type="button">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Muscle Building -->
+<article class="group flex flex-col rounded-xl bg-surface-container border border-outline-variant hover:border-primary-container transition-colors duration-200 overflow-hidden">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An athlete executing controlled dumbbell rows on a matte black bench inside a high-performance gym. Cool, high-contrast studio lighting emphasizes muscular engagement against dark charcoal-slate walls and steel racks, with subtle electric lime accents reflecting a disciplined hypertrophy training atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgXJ0STJWhkdE4QJ8RtoFZQK4Dg6ueGqSh3YYXgnRfYy1-3yMJYHMQIq3Ijg1k01KxoFoyR42BPU2zCx31Ju9MNO_2otDzFF7EXHrEXKxKaU3kTa_OcSR2LTexGTFofULn7ctFvLy9lyYEclH1TYY-Rvlh1qphW7lFNgs8T5ujxXLoS2KYg0PNxDinrvPKksb6pCpAaZySYhPBInV81iYENsJ3sn0wnw5g6nkN9w"/>
+</div>
+<div class="flex flex-col flex-1 p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Muscle Building</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Hypertrophy-focused training utilizing controlled tempo, targeted volume, and balanced anatomical splits.
+            </p>
+<ul class="mt-5 space-y-2.5 flex-1">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Upper/lower and push-pull-legs structured splits</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Controlled eccentric tempo and mechanical tension</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Balanced isolation and compound movement selection</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-3 px-4 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary hover:border-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" onclick="selectProgram('muscle-building')" type="button">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 4: Functional Fitness -->
+<article class="group flex flex-col rounded-xl bg-surface-container border border-outline-variant hover:border-primary-container transition-colors duration-200 overflow-hidden">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An athlete pushing a weighted prowler sled across dark indoor turf in a minimalist athletic facility. Sharp overhead lighting cuts through the dark charcoal-slate interior, highlighting explosive posture and ground contact, with subtle electric lime lane lines emphasizing precision and functional power." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8KwSAwWU4XKby0GRC7uG9Xd3Nd6zU-aHL-CX-QhLfi9dcorC3cPLniOXTI5bW1KbBtmRqNVo2RonQfeUdZ5z_xPql5_y8vZUH7L3G5dGsEt2hSk1GK0XLiJaMAoW6jLE8gZmr8PM7YEkl7siiBbGitRvYu9Oh7bKKoDCv-pSizVFL8gq3WkEuDwvfKPdoHC-yWQEuSMdpSmGbHx0gkTIVJgTJiI_8jZ0r56CF4g"/>
+</div>
+<div class="flex flex-col flex-1 p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Functional Fitness</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Multi-planar movement training designed to improve mobility, core stability, and real-world work capacity.
+            </p>
+<ul class="mt-5 space-y-2.5 flex-1">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Sled work, carries, and rotational core integration</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Joint mobility and end-range strength development</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Athletic coordination and unilateral balance drills</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-3 px-4 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary hover:border-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" onclick="selectProgram('functional-fitness')" type="button">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 5: Cardio Training -->
+<article class="group flex flex-col rounded-xl bg-surface-container border border-outline-variant hover:border-primary-container transition-colors duration-200 overflow-hidden">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An athlete driving hard on a matte black air bike or rowing ergometer in a dark, high-contrast conditioning zone. Moody architectural lighting illuminates the athlete against deep charcoal-slate walls, with a subtle electric lime digital timer glow in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDjzKnCiadzgO2AMlt12OwmfvrDLD3Vx0RYOx-amOvO5kXel60vZDxm-QTNUFE8LaC3OeJ--ODxbygCz3SUF1MbOn6u28qslpaYIoQNGucJQumBg66dWkLoD5rR9RH-0Cowhwl6oCgVJoZ6uiWpiXsu7VvXErmqk0IYUDVW6NXx1Qnt-QsDziyztotd_ScqIWJWsyY6SzdizyjNy_4zcdCgvxiOwXNkH65IVhORw"/>
+</div>
+<div class="flex flex-col flex-1 p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cardio Training</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Heart-rate zone conditioning combining aerobic base building with structured anaerobic interval sessions.
+            </p>
+<ul class="mt-5 space-y-2.5 flex-1">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Zone 2 endurance blocks for cardiovascular efficiency</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Targeted VO2 max intervals on rower, bike, and ski erg</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Measurable pace, wattage, and recovery benchmarks</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-3 px-4 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary hover:border-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" onclick="selectProgram('cardio-training')" type="button">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 6: Personal Training -->
+<article class="group flex flex-col rounded-xl bg-surface-container border border-outline-variant hover:border-primary-container transition-colors duration-200 overflow-hidden">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A strength coach observing and cueing an athlete during a barbell movement in a refined, dark-mode training facility. Deep charcoal-slate surfaces and matte black equipment create a focused 1-on-1 coaching environment, with crisp lighting and subtle electric lime accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGGVnFlVIy9xgG-DmNljzlvH5krD4DL24ei5gcjnjTL8ZqhsvuSqvP9u4W5ISjJzJYyDryUVvoAJ7dlM8xZ_kWEw17EmPKl_cpHG-ex1oDyVDLHssllQBSTB_ruRJbdlYXRJnI7v0Ss-uBM5-QYkNot0S786Nb4BI_95mV2QhK3oEy4lRY99iiHb4rZdYNrxGgCcd1P533fwK0aWtmY8NCbSEyAZCMxw-Lzt9V1A"/>
+</div>
+<div class="flex flex-col flex-1 p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Personal Training</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              1-on-1 individualized coaching tailored to your movement mechanics, schedule, and performance objectives.
+            </p>
+<ul class="mt-5 space-y-2.5 flex-1">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Comprehensive movement and baseline capacity assessment</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Custom weekly programming with real-time form feedback</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Flexible scheduling and ongoing progress reviews</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-3 px-4 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary hover:border-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" onclick="selectProgram('personal-training')" type="button">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Featured Program Detail Section -->
+<section class="border-t border-outline-variant bg-surface-container-low py-16" id="program-detail">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary-container uppercase">Featured Program Detail</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1" id="detail-title">Strength Training</h2>
+</div>
+<div class="flex flex-wrap gap-2" id="detail-pills">
+<button class="px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-colors" data-key="strength" onclick="selectProgram('strength')" type="button">Strength Training</button>
+<button class="px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors" data-key="weight-loss" onclick="selectProgram('weight-loss')" type="button">Weight Loss</button>
+<button class="px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors" data-key="muscle-building" onclick="selectProgram('muscle-building')" type="button">Muscle Building</button>
+<button class="px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors" data-key="functional-fitness" onclick="selectProgram('functional-fitness')" type="button">Functional Fitness</button>
+<button class="px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors" data-key="cardio-training" onclick="selectProgram('cardio-training')" type="button">Cardio Training</button>
+<button class="px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors" data-key="personal-training" onclick="selectProgram('personal-training')" type="button">Personal Training</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left 8 Columns: Overview, Benefits, Training Approach -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Program Overview -->
+<div class="p-6 rounded-xl bg-surface-container border border-outline-variant">
+<div class="flex items-center gap-2.5 mb-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="overview">overview</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Program Overview</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant" id="detail-overview">
+                Our Strength Training track is built around foundational barbell and compound lifts. Across structured 12-week mesocycles, members develop technical proficiency, nervous system efficiency, and measurable force output under coached supervision.
+              </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Benefits -->
+<div class="p-6 rounded-xl bg-surface-container border border-outline-variant">
+<div class="flex items-center gap-2.5 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="bolt">bolt</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Benefits</h3>
+</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant" id="detail-benefits">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0 mt-0.5" data-icon="check">check</span>
+<span>Increased maximal force production and bone density</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0 mt-0.5" data-icon="check">check</span>
+<span>Improved barbell mechanics and bracing technique</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0 mt-0.5" data-icon="check">check</span>
+<span>Objective load tracking across every training block</span>
+</li>
+</ul>
+</div>
+<!-- Training Approach -->
+<div class="p-6 rounded-xl bg-surface-container border border-outline-variant">
+<div class="flex items-center gap-2.5 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="tune">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Training Approach</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant" id="detail-approach">
+                  Sessions open with mobility prep and primary compound lifts (3–5 sets of 3–6 reps) using RPE and percentage targets, followed by targeted accessory work for posterior chain and core stability.
+                </p>
+</div>
+</div>
+</div>
+<!-- Right 4 Columns: Suitable Audience & Membership CTA -->
+<div class="lg:col-span-4 flex flex-col justify-between gap-6">
+<div class="p-6 rounded-xl bg-surface-container border border-outline-variant flex-1">
+<div class="flex items-center gap-2.5 mb-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="group">group</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Suitable Audience</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant" id="detail-audience">
+                Ideal for lifters seeking structured strength progression, athletes building a force foundation, and dedicated gym-goers ready to train with consistent form standards.
+              </p>
+</div>
+<div class="p-6 rounded-xl bg-surface-container-high border border-primary-container">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ready to Start Training?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                All RepForge memberships include full program access, coaching floor support, and progress tracking.
+              </p>
+<a class="mt-5 w-full py-3 px-5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary-fixed-dim transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" href="#">
+<span>Explore Membership</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant">
+<div class="w-full max-w-7xl mx-auto px-6 md:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div>
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="fitness_center">fitness_center</span>
+<span>RepForge</span>
+</a>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant mt-3">
+            © 2025 RepForge. All rights reserved.
+          </p>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">About</a>
+<a class="text-primary-container dark:text-primary-container font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Contact</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Terms and Conditions</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    const programData = {
+      'strength': {
+        title: 'Strength Training',
+        overview: 'Our Strength Training track is built around foundational barbell and compound lifts. Across structured 12-week mesocycles, members develop technical proficiency, nervous system efficiency, and measurable force output under coached supervision.',
+        benefits: [
+          'Increased maximal force production and bone density',
+          'Improved barbell mechanics and bracing technique',
+          'Objective load tracking across every training block'
+        ],
+        approach: 'Sessions open with mobility prep and primary compound lifts (3–5 sets of 3–6 reps) using RPE and percentage targets, followed by targeted accessory work for posterior chain and core stability.',
+        audience: 'Ideal for lifters seeking structured strength progression, athletes building a force foundation, and dedicated gym-goers ready to train with consistent form standards.'
+      },
+      'weight-loss': {
+        title: 'Weight Loss',
+        overview: 'Designed for sustainable body composition improvements, this program pairs full-body resistance training with scalable metabolic conditioning to support caloric expenditure while preserving lean muscle tissue.',
+        benefits: [
+          'Maintains lean muscle mass during caloric deficits',
+          'Improves work capacity and metabolic conditioning',
+          'Structured weekly pacing without burnout'
+        ],
+        approach: '45-to-60 minute sessions combining supersets of compound resistance movements with controlled rest intervals and low-impact ergometer conditioning blocks.',
+        audience: 'Suitable for beginners and returning athletes looking for a disciplined, repeatable training routine focused on long-term body composition.'
+      },
+      'muscle-building': {
+        title: 'Muscle Building',
+        overview: 'A hypertrophy-focused curriculum engineered around mechanical tension, controlled eccentric tempo, and balanced anatomical volume across upper/lower and push-pull-legs training splits.',
+        benefits: [
+          'Targeted muscular development across all major groups',
+          'Controlled tempo and full range-of-motion execution',
+          'Balanced joint-friendly exercise selection'
+        ],
+        approach: 'Moderate-to-high rep ranges (8–15 reps) with progressive volume accumulation, deliberate 2–3 second eccentrics, and structured deload weeks.',
+        audience: 'Built for intermediate lifters and physique-focused members who want a methodical, science-aligned approach to hypertrophy.'
+      },
+      'functional-fitness': {
+        title: 'Functional Fitness',
+        overview: 'Multi-planar training that bridges the gap between gym strength and real-world movement. Emphasis is placed on core stability, rotational power, and resilient joint mobility.',
+        benefits: [
+          'Enhanced multi-directional agility and balance',
+          'Improved shoulder, hip, and thoracic mobility',
+          'Practical conditioning through sleds and loaded carries'
+        ],
+        approach: 'Integrates kettlebells, sandbags, prowler sleds, and unilateral bodyweight progressions into dynamic 50-minute coached sessions.',
+        audience: 'Great for recreational athletes, active professionals, and anyone prioritizing pain-free movement quality alongside strength.'
+      },
+      'cardio-training': {
+        title: 'Cardio Training',
+        overview: 'A precision conditioning program utilizing heart-rate zone training on rowing ergometers, air bikes, ski ergs, and turf intervals to elevate aerobic and anaerobic capacity.',
+        benefits: [
+          'Stronger aerobic base and faster between-set recovery',
+          'Measurable wattage, pace, and heart-rate benchmarks',
+          'Low-impact joint-friendly conditioning options'
+        ],
+        approach: 'Alternates between sustained Zone 2 endurance sessions and structured high-output VO2 max intervals with tracked rest ratios.',
+        audience: 'Tailored for endurance athletes, hybrid competitors, and members looking to systematically improve cardiovascular stamina.'
+      },
+      'personal-training': {
+        title: 'Personal Training',
+        overview: '1-on-1 individualized coaching built entirely around your biomechanics, training history, and schedule. Every session is guided in real time by a dedicated RepForge coach.',
+        benefits: [
+          'Custom programming adapted to your exact goals',
+          'Immediate technical cueing and form refinement',
+          'Flexible scheduling and bi-weekly progress reviews'
+        ],
+        approach: 'Begins with a 60-minute movement and capacity assessment, followed by bespoke weekly training blocks adjusted based on recovery and performance.',
+        audience: 'Ideal for individuals with specific performance targets, injury-return considerations, or those who prefer dedicated 1-on-1 accountability.'
+      }
+    };
+
+    function selectProgram(key) {
+      const data = programData[key];
+      if (!data) return;
+
+      document.getElementById('detail-title').textContent = data.title;
+      document.getElementById('detail-overview').textContent = data.overview;
+      document.getElementById('detail-approach').textContent = data.approach;
+      document.getElementById('detail-audience').textContent = data.audience;
+
+      const benefitsList = document.getElementById('detail-benefits');
+      benefitsList.innerHTML = data.benefits.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-primary-container text-[18px] shrink-0 mt-0.5" data-icon="check">check</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const pills = document.querySelectorAll('#detail-pills button');
+      pills.forEach(pill => {
+        if (pill.dataset.key === key) {
+          pill.className = 'px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-colors';
+        } else {
+          pill.className = 'px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors';
+        }
+      });
+
+      document.getElementById('program-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body></html>

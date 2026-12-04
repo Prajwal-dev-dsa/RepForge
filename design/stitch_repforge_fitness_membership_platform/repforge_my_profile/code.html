@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RepForge — My Profile</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "surface-bright": "#363a3b",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "inverse-surface": "#e0e3e4",
+            "on-secondary-fixed": "#00210f",
+            "on-secondary-fixed-variant": "#00522d",
+            "on-surface-variant": "#c4c9b3",
+            "secondary-container": "#007b46",
+            "on-tertiary-fixed": "#0e1c2f",
+            "surface-container-low": "#181c1d",
+            "surface-dim": "#101415",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "secondary": "#76db9b",
+            "outline-variant": "#444938",
+            "on-error": "#690005",
+            "outline": "#8e937f",
+            "surface": "#101415",
+            "surface-container-lowest": "#0b0f10",
+            "tertiary-container": "#d5e3fe",
+            "error": "#ffb4ab",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#272b2c",
+            "on-tertiary-container": "#57657c",
+            "secondary-fixed": "#92f7b6",
+            "primary-fixed-dim": "#abd551",
+            "surface-container": "#1c2021",
+            "tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#b9c7e1",
+            "on-background": "#e0e3e4",
+            "inverse-primary": "#4b6700",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-tertiary": "#233145",
+            "on-primary-fixed-variant": "#374e00",
+            "on-secondary": "#00391e",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-secondary-container": "#a8ffc4",
+            "primary": "#ffffff",
+            "error-container": "#93000a",
+            "on-primary": "#253600",
+            "on-primary-container": "#506e00",
+            "surface-tint": "#abd551"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Mobile Top Header -->
+<header class="md:hidden bg-surface-container-low px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">fitness_center</span>
+<span class="font-headline-sm text-headline-sm text-primary">RepForge</span>
+</div>
+<button aria-label="Open navigation" class="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 z-40 hidden md:hidden" id="sidebar-backdrop"></div>
+<!-- Authenticated Left Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transform -translate-x-full md:translate-x-0 md:static md:flex-shrink-0 transition-transform duration-200 ease-out" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="px-6 py-6 flex items-center justify-between">
+<a class="flex items-center gap-2.5" href="#">
+<span class="material-symbols-outlined text-primary-container">fitness_center</span>
+<span class="font-headline-sm text-headline-sm text-primary">RepForge</span>
+</a>
+<button aria-label="Close navigation" class="md:hidden p-1 rounded-lg text-on-surface-variant hover:text-on-surface" id="close-sidebar-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav class="px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">exercise</span>
+<span>Workouts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Programs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Progress</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-high text-primary-container border border-outline-variant font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>My Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer / User Mini Card -->
+<div class="p-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 px-2 py-2">
+<img alt="Alex Mercer" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="Close-up athletic portrait of a focused male strength athlete in a dark modern gym, dramatic directional rim lighting, deep charcoal-slate background with subtle electric lime accent glow, sharp high-contrast editorial fitness photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYxjyWDPEwacUMCEqCsN56ZXOqSE3H-xwy9etS9agigt16nGn_wx3H8EsZwUm-wTqmW_iaC-5X1EPFW7-kdxWHffzZDqqN89vVC8kCp3SVGz23RaLZo-VC17atd1XxK40sgHfoiFFZx6ZTW48D8RaS6mlDxypYOvPJj6tW-FuwSmG7tmeXG6Mkx9aW_EfMM6ZWfRyztIeOcGFa9E3Q45-LNZ3g6xIt1tVIWRIqeg"/>
+<div class="min-w-0 flex-1">
+<p class="font-label-lg text-label-lg text-primary truncate">Alex Mercer</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pro Member</p>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Logout" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 min-w-0">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">My Profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your personal details and account security.</p>
+</div>
+<div class="hidden items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-high border border-primary-container text-primary-container font-label-md text-label-md" id="status-toast">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span id="status-toast-text">Changes saved successfully.</span>
+</div>
+</div>
+<!-- Card 1: Personal Information -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Alex Mercer" class="w-20 h-20 rounded-full object-cover border-2 border-primary-container" data-alt="Close-up athletic portrait of a focused male strength athlete in a dark modern gym, dramatic directional rim lighting, deep charcoal-slate background with subtle electric lime accent glow, sharp high-contrast editorial fitness photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLUThSHAv3f9BfDIdkkaqzqMCY4k0YOomV_YsB3PmEVH8iju5XMO9TeiSpOUHyw-2FEx4V59zWKllS2CBf1QVpuXdnzE3QpnNKdy3l7_D9RKI9C3YX7hmeuDeVRBGQBQI_kQxXXJZCHaD0SwBk3h2QNSc0d4pMenk2nJOfXQCXHMEGa6enstJuAhQV-5sAyOJUt08mV_5YMdUvrO0oKal7l1YcHMSZWyhpJGmIXA"/>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Personal Information</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Update your athlete profile and contact details.</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-outline transition-colors font-label-lg text-label-lg" id="edit-profile-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Edit Profile</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed hover:bg-primary-fixed-dim active:scale-95 transition-all font-label-lg text-label-lg" id="save-profile-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Changes</span>
+</button>
+</div>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6" id="profile-form">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="full-name">Full Name</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container disabled:opacity-75 transition-colors" disabled="" id="full-name" type="text" value="Alex Mercer"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="email-address">Email Address</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container disabled:opacity-75 transition-colors" disabled="" id="email-address" type="email" value="alex@repforge.io"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="phone-number">Phone Number</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container disabled:opacity-75 transition-colors" disabled="" id="phone-number" type="tel" value="+91 98765 43210"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="created-date">Account Creation Date</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-md text-body-md focus:outline-none cursor-default" id="created-date" readonly="" type="text" value="Jan 15, 2025"/>
+</div>
+</form>
+</section>
+<!-- Card 2: Security & Password -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex items-center gap-3 pb-6 border-b border-outline-variant">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Security &amp; Password</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Ensure your account stays protected with a strong password.</p>
+</div>
+</div>
+<form class="space-y-6" id="password-form">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="current-password">Current Password</label>
+<div class="relative">
+<input class="w-full px-4 py-2.5 pr-10 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant/50 font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors" id="current-password" placeholder="••••••••" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-on-surface" data-toggle-pw="current-password" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="new-password">New Password</label>
+<div class="relative">
+<input class="w-full px-4 py-2.5 pr-10 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant/50 font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors" id="new-password" placeholder="••••••••" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-on-surface" data-toggle-pw="new-password" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="confirm-password">Confirm New Password</label>
+<div class="relative">
+<input class="w-full px-4 py-2.5 pr-10 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant/50 font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors" id="confirm-password" placeholder="••••••••" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-on-surface" data-toggle-pw="confirm-password" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<div class="hidden text-error font-body-sm text-body-sm" id="password-error"></div>
+<div class="flex justify-end">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed hover:bg-primary-fixed-dim active:scale-95 transition-all font-label-lg text-label-lg" type="submit">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Change Password</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+</main>
+<script>
+    // Mobile sidebar toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', openSidebar);
+    closeSidebarBtn.addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    // Toast helper
+    const statusToast = document.getElementById('status-toast');
+    const statusToastText = document.getElementById('status-toast-text');
+    let toastTimer;
+
+    function showToast(message) {
+      statusToastText.textContent = message;
+      statusToast.classList.remove('hidden');
+      statusToast.classList.add('inline-flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        statusToast.classList.add('hidden');
+        statusToast.classList.remove('inline-flex');
+      }, 3000);
+    }
+
+    // Edit / Save Profile
+    const editBtn = document.getElementById('edit-profile-btn');
+    const saveBtn = document.getElementById('save-profile-btn');
+    const editableInputs = [
+      document.getElementById('full-name'),
+      document.getElementById('email-address'),
+      document.getElementById('phone-number')
+    ];
+
+    editBtn.addEventListener('click', () => {
+      editableInputs.forEach(input => {
+        input.disabled = false;
+      });
+      editableInputs[0].focus();
+    });
+
+    saveBtn.addEventListener('click', () => {
+      editableInputs.forEach(input => {
+        input.disabled = true;
+      });
+      showToast('Profile information updated.');
+    });
+
+    // Password visibility toggles
+    document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-toggle-pw');
+        const input = document.getElementById(targetId);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+        }
+      });
+    });
+
+    // Change Password form
+    const passwordForm = document.getElementById('password-form');
+    const passwordError = document.getElementById('password-error');
+
+    passwordForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const currentPw = document.getElementById('current-password').value.trim();
+      const newPw = document.getElementById('new-password').value.trim();
+      const confirmPw = document.getElementById('confirm-password').value.trim();
+
+      if (!currentPw || !newPw || !confirmPw) {
+        passwordError.textContent = 'Please fill in all password fields.';
+        passwordError.classList.remove('hidden');
+        return;
+      }
+
+      if (newPw !== confirmPw) {
+        passwordError.textContent = 'New password and confirmation do not match.';
+        passwordError.classList.remove('hidden');
+        return;
+      }
+
+      passwordError.classList.add('hidden');
+      passwordForm.reset();
+      showToast('Password updated successfully.');
+    });
+  </script>
+</body></html>

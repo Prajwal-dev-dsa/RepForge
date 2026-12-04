@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Membership — RepForge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "surface-bright": "#363a3b",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "inverse-surface": "#e0e3e4",
+            "on-secondary-fixed": "#00210f",
+            "on-secondary-fixed-variant": "#00522d",
+            "on-surface-variant": "#c4c9b3",
+            "secondary-container": "#007b46",
+            "on-tertiary-fixed": "#0e1c2f",
+            "surface-container-low": "#181c1d",
+            "surface-dim": "#101415",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "secondary": "#76db9b",
+            "outline-variant": "#444938",
+            "on-error": "#690005",
+            "outline": "#8e937f",
+            "surface": "#101415",
+            "surface-container-lowest": "#0b0f10",
+            "tertiary-container": "#d5e3fe",
+            "error": "#ffb4ab",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#272b2c",
+            "on-tertiary-container": "#57657c",
+            "secondary-fixed": "#92f7b6",
+            "primary-fixed-dim": "#abd551",
+            "surface-container": "#1c2021",
+            "tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#b9c7e1",
+            "on-background": "#e0e3e4",
+            "inverse-primary": "#4b6700",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-tertiary": "#233145",
+            "on-primary-fixed-variant": "#374e00",
+            "on-secondary": "#00391e",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-secondary-container": "#a8ffc4",
+            "primary": "#ffffff",
+            "error-container": "#93000a",
+            "on-primary": "#253600",
+            "on-primary-container": "#506e00",
+            "surface-tint": "#abd551"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- Authenticated Left Sidebar -->
+<aside class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="px-6 py-6 flex items-center justify-between border-b border-outline-variant">
+<a class="flex items-center gap-2.5" href="#">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">RepForge</span>
+</a>
+<button aria-label="Close navigation" class="lg:hidden text-on-surface-variant hover:text-on-surface" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Sidebar Navigation" class="px-3 py-6 space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">exercise</span>
+<span>Workouts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+<span>Schedule</span>
+</a>
+<!-- Active Navigation Item -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container/10 text-primary-container border border-primary-container/30 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">card_membership</span>
+<span>My Membership</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- User Footer -->
+<div class="p-4 border-t border-outline-variant">
+<div class="flex items-center justify-between gap-3 px-2 py-2 rounded-lg bg-surface-container border border-outline-variant">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary-container font-label-lg text-label-lg shrink-0">
+            AR
+          </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Aarav Rao</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Member #RF-4092</p>
+</div>
+</div>
+<button aria-label="Log out" class="text-on-surface-variant hover:text-error transition-colors duration-200 p-1" type="button">
+<span class="material-symbols-outlined text-xl">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Mobile Top Bar -->
+<header class="lg:hidden sticky top-0 z-30 bg-surface-container-low border-b border-outline-variant px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<span class="font-headline-sm text-headline-sm text-primary">RepForge</span>
+</div>
+<button aria-label="Open navigation" class="p-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">My Membership</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your active RepForge plan, billing cycle, and past membership records.</p>
+</div>
+</div>
+<!-- Top Section: Current Membership Card -->
+<section aria-labelledby="current-membership-heading" class="bg-surface-container border border-outline-variant rounded-xl p-6 sm:p-8">
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-outline-variant">
+<div class="space-y-2">
+<div class="flex flex-wrap items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Current Plan</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Active
+              </span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary" id="current-membership-heading">6 Months (Half Yearly)</h2>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed-dim active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-xl">autorenew</span>
+<span>Renew Membership</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high hover:border-outline active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-xl">explore</span>
+<span>Explore Memberships</span>
+</button>
+</div>
+</div>
+<!-- Membership Metrics Grid -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-6">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant">Price Paid</p>
+<p class="font-headline-sm text-headline-sm text-primary tabular-nums mt-1">₹2,499</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant">Start Date</p>
+<p class="font-headline-sm text-headline-sm text-on-surface tabular-nums mt-1">May 12, 2025</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant">Expiry Date</p>
+<p class="font-headline-sm text-headline-sm text-on-surface tabular-nums mt-1">Nov 12, 2025</p>
+</div>
+<div class="bg-surface-container-low border border-primary-container/40 rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant">Remaining Days</p>
+<p class="font-headline-sm text-headline-sm text-primary-container tabular-nums mt-1">142 Days Remaining</p>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="space-y-2.5 pt-2">
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Membership Cycle Progress</span>
+<span class="font-label-md text-label-md text-primary-container tabular-nums">142 of 184 days left (77%)</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden border border-outline-variant">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500" style="width: 77%;"></div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Membership History Table -->
+<section aria-labelledby="membership-history-heading" class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary" id="membership-history-heading">Membership History</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Complete record of your current and previous plans.</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">4 Records</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant" scope="col">Plan</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant" scope="col">Start Date</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant" scope="col">Expiry Date</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant text-right" scope="col">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high/50 transition-colors duration-150">
+<td class="px-6 py-4 font-title-md text-title-md text-on-surface">6 Months (Half Yearly)</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">May 12, 2025</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">Nov 12, 2025</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-md text-label-md">
+                    Active
+                  </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors duration-150">
+<td class="px-6 py-4 font-title-md text-title-md text-on-surface">1 Month (Monthly)</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">Apr 10, 2025</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">May 10, 2025</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    Expired
+                  </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors duration-150">
+<td class="px-6 py-4 font-title-md text-title-md text-on-surface">3 Months (Quarterly)</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">Jan 05, 2025</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">Apr 05, 2025</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    Expired
+                  </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors duration-150">
+<td class="px-6 py-4 font-title-md text-title-md text-on-surface">1 Month (Monthly)</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">Dec 01, 2024</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">Jan 01, 2025</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    Expired
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+  </script>
+</body></html>

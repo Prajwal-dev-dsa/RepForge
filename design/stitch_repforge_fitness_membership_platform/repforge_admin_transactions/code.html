@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RepForge Admin — Transactions</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "on-primary-container": "#506e00",
+            "surface-bright": "#363a3b",
+            "outline-variant": "#444938",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#374e00",
+            "surface-container-lowest": "#0b0f10",
+            "surface-container-high": "#272b2c",
+            "surface-tint": "#abd551",
+            "on-secondary-fixed": "#00210f",
+            "outline": "#8e937f",
+            "on-secondary": "#00391e",
+            "on-secondary-fixed-variant": "#00522d",
+            "inverse-surface": "#e0e3e4",
+            "on-error": "#690005",
+            "secondary-fixed": "#92f7b6",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "secondary-container": "#007b46",
+            "on-tertiary-container": "#57657c",
+            "surface-container": "#1c2021",
+            "inverse-primary": "#4b6700",
+            "primary-fixed-dim": "#abd551",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#233145",
+            "tertiary-container": "#d5e3fe",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-secondary-container": "#a8ffc4",
+            "surface": "#101415",
+            "on-background": "#e0e3e4",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "primary": "#ffffff",
+            "on-primary": "#253600",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-tertiary-fixed": "#0e1c2f",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary": "#76db9b",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "error-container": "#93000a",
+            "surface-dim": "#101415",
+            "on-surface-variant": "#c4c9b3",
+            "surface-container-low": "#181c1d",
+            "tertiary-fixed-dim": "#b9c7e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101415;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #313536;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #444938;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col lg:flex-row">
+<!-- Mobile Top Header -->
+<header class="lg:hidden bg-surface-container-low px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">RepForge</span>
+</div>
+<button aria-label="Toggle Menu" class="p-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Left Admin Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-container-low border-r border-outline-variant transform -translate-x-full lg:translate-x-0 lg:static lg:flex flex-col justify-between transition-transform duration-200 ease-out" id="admin-sidebar">
+<div>
+<!-- Brand Anchor -->
+<div class="px-6 py-6 flex items-center gap-3 border-b border-outline-variant">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-primary block leading-none">RepForge</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ADMIN CONSOLE</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="px-3 py-6 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">card_membership</span>
+<span>Membership Plans</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg shadow-sm" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span>Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Admin Profile & Logout -->
+<div class="p-4 border-t border-outline-variant space-y-3">
+<div class="flex items-center gap-3 px-2 py-1.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container font-label-md text-label-md">
+          AK
+        </div>
+<div class="min-w-0 flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Arjun Kapoor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">admin@repforge.in</p>
+</div>
+</div>
+<button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 z-30 hidden lg:hidden" id="sidebar-backdrop"></div>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-7xl mx-auto w-full">
+<!-- Main Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Transactions</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Monitor membership payments, billing statuses, and revenue logs.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-outline transition-colors font-label-lg text-label-lg active:scale-95" id="export-csv-btn" type="button">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Summary KPI Strip (Bento style) -->
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Volume (30d)</p>
+<p class="font-headline-md text-headline-md text-primary tabular-nums mt-1">₹4,82,450</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary-container border border-outline-variant">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Successful Rate</p>
+<p class="font-headline-md text-headline-md text-secondary tabular-nums mt-1">96.4%</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary border border-outline-variant">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Pending / Failed</p>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums mt-1">14</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-error border border-outline-variant">
+<span class="material-symbols-outlined">error_outline</span>
+</div>
+</div>
+</section>
+<!-- Search and Filter Bar -->
+<section class="bg-surface-container-high border border-outline-variant rounded-xl p-4 mb-6">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+<!-- Search Input -->
+<div class="md:col-span-5 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-0 transition-colors" id="search-input" placeholder="Search by Transaction ID or User..." type="text"/>
+</div>
+<!-- Status Filter -->
+<div class="md:col-span-4 flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+<button class="status-filter-btn px-3.5 py-2 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-fixed transition-colors whitespace-nowrap" data-status="All" type="button">All</button>
+<button class="status-filter-btn px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-status="Successful" type="button">Successful</button>
+<button class="status-filter-btn px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-status="Pending" type="button">Pending</button>
+<button class="status-filter-btn px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-status="Failed" type="button">Failed</button>
+</div>
+<!-- Date Range Selector -->
+<div class="md:col-span-3 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl pointer-events-none">calendar_today</span>
+<select class="w-full pl-10 pr-8 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-0 transition-colors appearance-none cursor-pointer" id="date-range-select">
+<option value="7d">Last 7 Days</option>
+<option selected="" value="30d">Last 30 Days</option>
+<option value="90d">Last 90 Days</option>
+<option value="all">All Time</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl pointer-events-none">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Data Table Card -->
+<section class="bg-surface-container-high border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Transaction ID</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">User</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Membership Plan</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap text-right">Amount</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Date</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Status</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="transactions-tbody">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+<!-- Empty State -->
+<div class="hidden py-12 px-6 text-center" id="empty-state">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">receipt_long</span>
+<p class="font-title-md text-title-md text-on-surface">No transactions found</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Try adjusting your search query or status filter.</p>
+</div>
+<!-- Pagination Footer -->
+<div class="px-5 py-4 bg-surface-container-low border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums" id="pagination-info">
+          Showing 1 to 6 of 12 entries
+        </p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline disabled:opacity-40 disabled:pointer-events-none transition-colors font-label-md text-label-md flex items-center gap-1" id="prev-page-btn" type="button">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+<span>Prev</span>
+</button>
+<div class="flex items-center gap-1" id="page-numbers">
+<!-- Page buttons populated by JS -->
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline disabled:opacity-40 disabled:pointer-events-none transition-colors font-label-md text-label-md flex items-center gap-1" id="next-page-btn" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Transaction Detail Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-surface-container-lowest/80" id="txn-modal">
+<div class="bg-surface-container-high border border-outline-variant rounded-xl max-w-md w-full p-6 shadow-2xl">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">TRANSACTION RECEIPT</span>
+<h2 class="font-headline-sm text-headline-sm text-primary tabular-nums mt-0.5" id="modal-txn-id">TXN_RF_94827105</h2>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="py-5 space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Member</span>
+<div class="text-right">
+<p class="font-label-lg text-label-lg text-on-surface" id="modal-user-name"></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="modal-user-email"></p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Membership Plan</span>
+<span class="font-label-lg text-label-lg text-on-surface" id="modal-plan"></span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Amount Paid</span>
+<span class="font-headline-sm text-headline-sm text-primary-container tabular-nums" id="modal-amount"></span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Date &amp; Time</span>
+<span class="font-body-md text-body-md text-on-surface tabular-nums" id="modal-date"></span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Status</span>
+<span id="modal-status"></span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-end gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors font-label-lg text-label-lg" id="modal-close-footer-btn" type="button">Close</button>
+</div>
+</div>
+</div>
+<script>
+    const transactionsData = [
+      { id: "TXN_RF_94827105", name: "Rohan Sharma", email: "rohan.sharma@gmail.com", plan: "12 Months", amount: "₹4,499", date: "14 May 2025", status: "Successful" },
+      { id: "TXN_RF_94827104", name: "Ananya Verma", email: "ananya.v@outlook.com", plan: "6 Months", amount: "₹2,499", date: "14 May 2025", status: "Successful" },
+      { id: "TXN_RF_94827103", name: "Vikramaditya Nair", email: "vikram.nair@yahoo.in", plan: "1 Month", amount: "₹499", date: "13 May 2025", status: "Pending" },
+      { id: "TXN_RF_94827102", name: "Kabir Malhotra", email: "kabir.m@gmail.com", plan: "12 Months", amount: "₹4,499", date: "13 May 2025", status: "Successful" },
+      { id: "TXN_RF_94827101", name: "Sneha Iyer", email: "sneha.iyer@proton.me", plan: "6 Months", amount: "₹2,499", date: "12 May 2025", status: "Failed" },
+      { id: "TXN_RF_94827100", name: "Aditya Deshmukh", email: "aditya.d@gmail.com", plan: "1 Month", amount: "₹499", date: "12 May 2025", status: "Successful" },
+      { id: "TXN_RF_94827099", name: "Meera Krishnan", email: "meera.k@icloud.com", plan: "12 Months", amount: "₹4,499", date: "11 May 2025", status: "Successful" },
+      { id: "TXN_RF_94827098", name: "Siddharth Rao", email: "sid.rao@gmail.com", plan: "6 Months", amount: "₹2,499", date: "11 May 2025", status: "Pending" },
+      { id: "TXN_RF_94827097", name: "Priya Menon", email: "priya.menon@gmail.com", plan: "1 Month", amount: "₹499", date: "10 May 2025", status: "Successful" },
+      { id: "TXN_RF_94827096", name: "Karanveer Singh", email: "karan.singh@outlook.com", plan: "12 Months", amount: "₹4,499", date: "10 May 2025", status: "Failed" },
+      { id: "TXN_RF_94827095", name: "Neha Kulkarni", email: "neha.k@gmail.com", plan: "6 Months", amount: "₹2,499", date: "09 May 2025", status: "Successful" },
+      { id: "TXN_RF_94827094", name: "Devansh Joshi", email: "devansh.j@gmail.com", plan: "1 Month", amount: "₹499", date: "09 May 2025", status: "Successful" }
+    ];
+
+    let currentStatus = "All";
+    let searchQuery = "";
+    let currentPage = 1;
+    const rowsPerPage = 6;
+
+    const tbody = document.getElementById("transactions-tbody");
+    const emptyState = document.getElementById("empty-state");
+    const paginationInfo = document.getElementById("pagination-info");
+    const pageNumbersEl = document.getElementById("page-numbers");
+    const prevBtn = document.getElementById("prev-page-btn");
+    const nextBtn = document.getElementById("next-page-btn");
+
+    function getStatusBadge(status) {
+      if (status === "Successful") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-md text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Successful</span>`;
+      }
+      if (status === "Pending") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-surface-tint border border-outline-variant font-label-md text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-surface-tint"></span>Pending</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/30 text-error font-label-md text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>Failed</span>`;
+    }
+
+    function renderTable() {
+      const filtered = transactionsData.filter(txn => {
+        const matchesStatus = currentStatus === "All" || txn.status === currentStatus;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch = txn.id.toLowerCase().includes(q) || txn.name.toLowerCase().includes(q) || txn.email.toLowerCase().includes(q);
+        return matchesStatus && matchesSearch;
+      });
+
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / rowsPerPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * rowsPerPage;
+      const end = Math.min(start + rowsPerPage, total);
+      const pageItems = filtered.slice(start, end);
+
+      tbody.innerHTML = "";
+      if (pageItems.length === 0) {
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        pageItems.forEach(txn => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-surface-container transition-colors";
+          tr.innerHTML = `
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">${txn.id}</td>
+            <td class="py-4 px-5 whitespace-nowrap">
+              <div class="font-label-lg text-label-lg text-on-surface">${txn.name}</div>
+              <div class="font-body-sm text-body-sm text-on-surface-variant">${txn.email}</div>
+            </td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface whitespace-nowrap">${txn.plan}</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary tabular-nums text-right whitespace-nowrap">${txn.amount}</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">${txn.date}</td>
+            <td class="py-4 px-5 whitespace-nowrap">${getStatusBadge(txn.status)}</td>
+            <td class="py-4 px-5 text-right whitespace-nowrap">
+              <button type="button" onclick="openModal('${txn.id}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container transition-colors font-label-md text-label-md">
+                <span class="material-symbols-outlined text-base">visibility</span>
+                <span>View</span>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      paginationInfo.textContent = total === 0 ? "Showing 0 entries" : `Showing ${start + 1} to ${end} of ${total} entries`;
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+
+      pageNumbersEl.innerHTML = "";
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i;
+        btn.className = i === currentPage
+          ? "w-8 h-8 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md"
+          : "w-8 h-8 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors";
+        btn.addEventListener("click", () => {
+          currentPage = i;
+          renderTable();
+        });
+        pageNumbersEl.appendChild(btn);
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      currentPage = 1;
+      renderTable();
+    });
+
+    document.querySelectorAll(".status-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentStatus = btn.dataset.status;
+        currentPage = 1;
+        document.querySelectorAll(".status-filter-btn").forEach(b => {
+          b.className = "status-filter-btn px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap";
+        });
+        btn.className = "status-filter-btn px-3.5 py-2 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-fixed transition-colors whitespace-nowrap";
+        renderTable();
+      });
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderTable();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentPage++;
+      renderTable();
+    });
+
+    // Modal Logic
+    const modal = document.getElementById("txn-modal");
+    window.openModal = function(id) {
+      const txn = transactionsData.find(t => t.id === id);
+      if (!txn) return;
+      document.getElementById("modal-txn-id").textContent = txn.id;
+      document.getElementById("modal-user-name").textContent = txn.name;
+      document.getElementById("modal-user-email").textContent = txn.email;
+      document.getElementById("modal-plan").textContent = txn.plan;
+      document.getElementById("modal-amount").textContent = txn.amount;
+      document.getElementById("modal-date").textContent = txn.date;
+      document.getElementById("modal-status").innerHTML = getStatusBadge(txn.status);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    document.getElementById("modal-close-footer-btn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Mobile Sidebar Toggle
+    const sidebar = document.getElementById("admin-sidebar");
+    const backdrop = document.getElementById("sidebar-backdrop");
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    });
+    backdrop.addEventListener("click", () => {
+      sidebar.classList.add("-translate-x-full");
+      backdrop.classList.add("hidden");
+    });
+
+    // Initial render
+    renderTable();
+  </script>
+</body></html>

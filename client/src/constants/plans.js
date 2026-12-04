@@ -1,0 +1,65 @@
+/**
+ * Configurable placeholder membership plans for frontend demonstration.
+ * Authoritative prices and durations are stored in MongoDB (Batch 3).
+ */
+export const PLACEHOLDER_PLANS = [
+  {
+    id: 'plan-1-month',
+    slug: '1-month-starter',
+    name: '1 Month',
+    subtitle: 'Starter Pass',
+    durationMonths: 1,
+    pricePaise: 49900,
+    currency: 'INR',
+    description: 'Ideal for short-term conditioning, visitors, or testing the RepForge floor.',
+    highlightLabel: null,
+    displayOrder: 1,
+    isActive: true,
+    benefits: [
+      'Full access to strength & turf zones',
+      'Locker room & shower access',
+      '1 initial movement assessment',
+      'Standard gym hours (5 AM – 11 PM)',
+    ],
+  },
+  {
+    id: 'plan-6-months',
+    slug: '6-months-half-yearly',
+    name: '6 Months',
+    subtitle: 'Half Yearly',
+    durationMonths: 6,
+    pricePaise: 249900,
+    currency: 'INR',
+    description: 'Built for consistent strength progression with optimal value per month.',
+    highlightLabel: 'Most Popular',
+    displayOrder: 2,
+    isActive: true,
+    benefits: [
+      'Unlimited access to all training zones',
+      'Dedicated programming onboarding',
+      'Bi-monthly body composition check-ins',
+      'Priority floor coaching support',
+      'Save ₹495 compared to monthly billing',
+    ],
+  },
+  {
+    id: 'plan-12-months',
+    slug: '12-months-annual',
+    name: '12 Months',
+    subtitle: 'Annual Commitment',
+    durationMonths: 12,
+    pricePaise: 449900,
+    currency: 'INR',
+    description: 'Maximum value for dedicated athletes committing to year-round transformation.',
+    highlightLabel: 'Best Value',
+    displayOrder: 3,
+    isActive: true,
+    benefits: [
+      'All 6-Month benefits included',
+      '4 complimentary guest passes',
+      'Quarterly 1-on-1 form & strength review',
+      'Priority access to workshops & clinics',
+      'Save ₹1,489 compared to monthly billing',
+    ],
+  },
+];

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment History | RepForge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "surface-bright": "#363a3b",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "inverse-surface": "#e0e3e4",
+            "on-secondary-fixed": "#00210f",
+            "on-secondary-fixed-variant": "#00522d",
+            "on-surface-variant": "#c4c9b3",
+            "secondary-container": "#007b46",
+            "on-tertiary-fixed": "#0e1c2f",
+            "surface-container-low": "#181c1d",
+            "surface-dim": "#101415",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "secondary": "#76db9b",
+            "outline-variant": "#444938",
+            "on-error": "#690005",
+            "outline": "#8e937f",
+            "surface": "#101415",
+            "surface-container-lowest": "#0b0f10",
+            "tertiary-container": "#d5e3fe",
+            "error": "#ffb4ab",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#272b2c",
+            "on-tertiary-container": "#57657c",
+            "secondary-fixed": "#92f7b6",
+            "primary-fixed-dim": "#abd551",
+            "surface-container": "#1c2021",
+            "tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#b9c7e1",
+            "on-background": "#e0e3e4",
+            "inverse-primary": "#4b6700",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-tertiary": "#233145",
+            "on-primary-fixed-variant": "#374e00",
+            "on-secondary": "#00391e",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-secondary-container": "#a8ffc4",
+            "primary": "#ffffff",
+            "error-container": "#93000a",
+            "on-primary": "#253600",
+            "on-primary-container": "#506e00",
+            "surface-tint": "#abd551"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Mobile Header -->
+<header class="md:hidden flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-fixed" data-icon="fitness_center">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">RepForge</span>
+</div>
+<button aria-label="Toggle navigation" class="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-icon="menu" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Authenticated Left Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transform -translate-x-full md:translate-x-0 md:static transition-transform duration-200 ease-out" id="sidebar">
+<div>
+<!-- Brand Logo -->
+<div class="px-6 py-6 flex items-center gap-3 border-b border-outline-variant">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-fixed" data-icon="fitness_center">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-primary block">RepForge</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ATHLETE PORTAL</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Sidebar Navigation" class="px-3 py-5 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" data-icon="dashboard" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" data-icon="exercise" href="#">
+<span class="material-symbols-outlined">exercise</span>
+<span>Workouts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" data-icon="calendar_today" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Programs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" data-icon="card_membership" href="#">
+<span class="material-symbols-outlined">card_membership</span>
+<span>Membership</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg transition-colors" data-icon="receipt_long" data-weight="fill" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span>Payment History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" data-icon="settings" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Authenticated User Footer -->
+<div class="p-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container border border-outline-variant">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container font-headline-sm text-headline-sm">
+          MR
+        </div>
+<div class="min-w-0 flex-1">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Marcus Reid</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pro Forge Member</p>
+</div>
+<button aria-label="Sign out" class="text-on-surface-variant hover:text-on-surface transition-colors p-1" data-icon="logout" type="button">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 z-30 hidden md:hidden" id="sidebar-backdrop"></div>
+<!-- Main Content -->
+<main class="flex-1 min-w-0 bg-background">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Payment History</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Review your membership billing, transaction statuses, and downloadable receipts.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="verified">verified</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ACTIVE PLAN</p>
+<p class="font-label-lg text-label-lg text-on-surface">Pro Forge Monthly</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-0 transition-colors" id="search-input" placeholder="Search by Transaction ID or Plan..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<label class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap" for="status-filter">Status:</label>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-0 transition-colors min-w-[150px]" id="status-filter">
+<option value="All">All</option>
+<option value="Successful">Successful</option>
+<option value="Failed">Failed</option>
+<option value="Pending">Pending</option>
+</select>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap" scope="col">Transaction ID</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap" scope="col">Membership Plan</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap" scope="col">Amount</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap" scope="col">Date</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap" scope="col">Payment Method</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap" scope="col">Status</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant text-right whitespace-nowrap" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="transactions-body">
+<!-- Row 1 -->
+<tr class="transaction-row hover:bg-surface-container-high/60 transition-colors" data-id="RF-2025-8841" data-plan="Pro Forge Monthly" data-status="Successful">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">RF-2025-8841</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface whitespace-nowrap">Pro Forge Monthly</td>
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">$79.00</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">Feb 18, 2025</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">
+<span class="inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="credit_card">credit_card</span>
+                    Visa •••• 4242
+                  </span>
+</td>
+<td class="py-4 px-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Successful
+                  </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container font-label-md text-label-md transition-colors" onclick="openReceipt('RF-2025-8841', 'Pro Forge Monthly', '$79.00', 'Feb 18, 2025', 'Visa •••• 4242', 'Successful')" type="button">
+                    View Receipt
+                  </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="transaction-row hover:bg-surface-container-high/60 transition-colors" data-id="RF-2025-8419" data-plan="Pro Forge Monthly" data-status="Successful">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">RF-2025-8419</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface whitespace-nowrap">Pro Forge Monthly</td>
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">$79.00</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">Jan 18, 2025</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">
+<span class="inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="credit_card">credit_card</span>
+                    Visa •••• 4242
+                  </span>
+</td>
+<td class="py-4 px-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Successful
+                  </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container font-label-md text-label-md transition-colors" onclick="openReceipt('RF-2025-8419', 'Pro Forge Monthly', '$79.00', 'Jan 18, 2025', 'Visa •••• 4242', 'Successful')" type="button">
+                    View Receipt
+                  </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="transaction-row hover:bg-surface-container-high/60 transition-colors" data-id="RF-2025-8104" data-plan="1-on-1 Coaching Add-on" data-status="Pending">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">RF-2025-8104</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface whitespace-nowrap">1-on-1 Coaching Add-on</td>
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">$120.00</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">Jan 05, 2025</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">
+<span class="inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_balance">account_balance</span>
+                    ACH Bank Transfer
+                  </span>
+</td>
+<td class="py-4 px-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-primary-fixed-dim/50 text-primary-fixed-dim font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim"></span>
+                    Pending
+                  </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container font-label-md text-label-md transition-colors" onclick="openReceipt('RF-2025-8104', '1-on-1 Coaching Add-on', '$120.00', 'Jan 05, 2025', 'ACH Bank Transfer', 'Pending')" type="button">
+                    View Receipt
+                  </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="transaction-row hover:bg-surface-container-high/60 transition-colors" data-id="RF-2024-7922" data-plan="Pro Forge Monthly" data-status="Failed">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">RF-2024-7922</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface whitespace-nowrap">Pro Forge Monthly</td>
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">$79.00</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">Dec 18, 2024</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">
+<span class="inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="credit_card">credit_card</span>
+                    Mastercard •••• 8810
+                  </span>
+</td>
+<td class="py-4 px-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/30 border border-error/50 text-error font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Failed
+                  </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container font-label-md text-label-md transition-colors" onclick="openReceipt('RF-2024-7922', 'Pro Forge Monthly', '$79.00', 'Dec 18, 2024', 'Mastercard •••• 8810', 'Failed')" type="button">
+                    View Receipt
+                  </button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="transaction-row hover:bg-surface-container-high/60 transition-colors" data-id="RF-2024-7650" data-plan="Strength Lab Pass" data-status="Successful">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">RF-2024-7650</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface whitespace-nowrap">Strength Lab Pass</td>
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">$49.00</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">Nov 18, 2024</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">
+<span class="inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="credit_card">credit_card</span>
+                    Apple Pay •••• 4242
+                  </span>
+</td>
+<td class="py-4 px-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Successful
+                  </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container font-label-md text-label-md transition-colors" onclick="openReceipt('RF-2024-7650', 'Strength Lab Pass', '$49.00', 'Nov 18, 2024', 'Apple Pay •••• 4242', 'Successful')" type="button">
+                    View Receipt
+                  </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-12 px-6 text-center" id="empty-state">
+<span class="material-symbols-outlined text-on-surface-variant mb-2" data-icon="receipt_long" style="font-size: 36px;">receipt_long</span>
+<p class="font-title-md text-title-md text-on-surface">No matching transactions</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Try adjusting your search query or status filter.</p>
+</div>
+<!-- Pagination Bar -->
+<div class="px-5 py-4 bg-surface-container-low border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="pagination-info">
+            Showing <span class="font-label-md text-label-md text-on-surface">1–5</span> of <span class="font-label-md text-label-md text-on-surface">18</span> transactions
+          </p>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant opacity-50 cursor-not-allowed font-label-md text-label-md inline-flex items-center gap-1" disabled="" type="button">
+<span class="material-symbols-outlined" data-icon="chevron_left" style="font-size: 16px;">chevron_left</span>
+              Previous
+            </button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md flex items-center justify-center" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" type="button">3</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" type="button">4</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container font-label-md text-label-md inline-flex items-center gap-1 transition-colors" type="button">
+              Next
+              <span class="material-symbols-outlined" data-icon="chevron_right" style="font-size: 16px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Receipt Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-surface-container-lowest/80" id="receipt-modal">
+<div class="w-full max-w-md bg-surface-container-high border border-outline-variant rounded-xl p-6 space-y-5 shadow-2xl">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-primary-container">PAYMENT RECEIPT</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5 tabular-nums" id="modal-tx-id">RF-2025-8841</h2>
+</div>
+<button aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-icon="close" onclick="closeReceipt()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Membership Plan</span>
+<span class="font-label-lg text-label-lg text-on-surface" id="modal-plan">Pro Forge Monthly</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Date</span>
+<span class="font-body-md text-body-md text-on-surface" id="modal-date">Feb 18, 2025</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Payment Method</span>
+<span class="font-body-md text-body-md text-on-surface" id="modal-method">Visa •••• 4242</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Status</span>
+<span class="font-label-md text-label-md text-secondary" id="modal-status">Successful</span>
+</div>
+<div class="pt-3 border-t border-outline-variant flex justify-between items-center">
+<span class="font-title-md text-title-md text-on-surface">Total Paid</span>
+<span class="font-headline-sm text-headline-sm text-primary-container tabular-nums" id="modal-amount">$79.00</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-variant font-label-lg text-label-lg transition-colors" onclick="closeReceipt()" type="button">
+          Close
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed hover:bg-primary-fixed-dim font-label-lg text-label-lg inline-flex items-center gap-2 transition-colors" onclick="closeReceipt()" type="button">
+<span class="material-symbols-outlined" data-icon="download" style="font-size: 18px;">download</span>
+          Download PDF
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Mobile sidebar toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('-translate-x-full');
+      sidebarBackdrop.classList.toggle('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleSidebar);
+    sidebarBackdrop.addEventListener('click', toggleSidebar);
+
+    // Search and Status Filtering
+    const searchInput = document.getElementById('search-input');
+    const statusFilter = document.getElementById('status-filter');
+    const rows = document.querySelectorAll('.transaction-row');
+    const emptyState = document.getElementById('empty-state');
+
+    function filterTransactions() {
+      const query = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const id = row.dataset.id.toLowerCase();
+        const plan = row.dataset.plan.toLowerCase();
+        const rowStatus = row.dataset.status;
+
+        const matchesSearch = id.includes(query) || plan.includes(query);
+        const matchesStatus = status === 'All' || rowStatus === status;
+
+        if (matchesSearch && matchesStatus) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    searchInput.addEventListener('input', filterTransactions);
+    statusFilter.addEventListener('change', filterTransactions);
+
+    // Receipt Modal
+    const receiptModal = document.getElementById('receipt-modal');
+
+    function openReceipt(id, plan, amount, date, method, status) {
+      document.getElementById('modal-tx-id').textContent = id;
+      document.getElementById('modal-plan').textContent = plan;
+      document.getElementById('modal-amount').textContent = amount;
+      document.getElementById('modal-date').textContent = date;
+      document.getElementById('modal-method').textContent = method;
+
+      const statusEl = document.getElementById('modal-status');
+      statusEl.textContent = status;
+      statusEl.className = 'font-label-md text-label-md';
+      if (status === 'Successful') statusEl.classList.add('text-secondary');
+      else if (status === 'Failed') statusEl.classList.add('text-error');
+      else statusEl.classList.add('text-primary-fixed-dim');
+
+      receiptModal.classList.remove('hidden');
+      receiptModal.classList.add('flex');
+    }
+
+    function closeReceipt() {
+      receiptModal.classList.add('hidden');
+      receiptModal.classList.remove('flex');
+    }
+
+    receiptModal.addEventListener('click', (e) => {
+      if (e.target === receiptModal) closeReceipt();
+    });
+  </script>
+</body></html>

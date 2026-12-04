@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us — RepForge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#313536",
+            "on-primary-container": "#506e00",
+            "surface-bright": "#363a3b",
+            "outline-variant": "#444938",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#374e00",
+            "surface-container-lowest": "#0b0f10",
+            "surface-container-high": "#272b2c",
+            "surface-tint": "#abd551",
+            "on-secondary-fixed": "#00210f",
+            "outline": "#8e937f",
+            "on-secondary": "#00391e",
+            "on-secondary-fixed-variant": "#00522d",
+            "inverse-surface": "#e0e3e4",
+            "on-error": "#690005",
+            "secondary-fixed": "#92f7b6",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#141f00",
+            "background": "#101415",
+            "secondary-container": "#007b46",
+            "on-tertiary-container": "#57657c",
+            "surface-container": "#1c2021",
+            "inverse-primary": "#4b6700",
+            "primary-fixed-dim": "#abd551",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#233145",
+            "tertiary-container": "#d5e3fe",
+            "on-tertiary-fixed-variant": "#3a475d",
+            "on-secondary-container": "#a8ffc4",
+            "surface": "#101415",
+            "on-background": "#e0e3e4",
+            "secondary-fixed-dim": "#76db9b",
+            "primary-container": "#c6f26a",
+            "primary": "#ffffff",
+            "on-primary": "#253600",
+            "surface-container-highest": "#313536",
+            "inverse-on-surface": "#2d3132",
+            "on-tertiary-fixed": "#0e1c2f",
+            "tertiary-fixed": "#d5e3fe",
+            "secondary": "#76db9b",
+            "on-surface": "#e0e3e4",
+            "primary-fixed": "#c6f26a",
+            "error-container": "#93000a",
+            "surface-dim": "#101415",
+            "on-surface-variant": "#c4c9b3",
+            "surface-container-low": "#181c1d",
+            "tertiary-fixed-dim": "#b9c7e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-surface-container-low dark:bg-surface-container-low sticky top-0 z-50">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-8 py-4">
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary font-bold tracking-tight flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="fitness_center">fitness_center</span>
+<span>RepForge</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a aria-current="page" class="text-primary-container dark:text-primary-container font-label-lg text-label-lg border-b-2 border-primary-container dark:border-primary-container pb-1" href="#">Contact</a>
+</nav>
+<div class="hidden md:flex items-center gap-4">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200 px-3 py-2" href="#">Login</a>
+<a class="bg-primary-container text-on-primary font-label-lg text-label-lg px-5 py-2.5 rounded-lg hover:bg-primary-fixed-dim transition-colors duration-200 active:scale-95" href="#">Join Now</a>
+</div>
+<!-- Mobile Menu Button -->
+<button aria-label="Toggle Menu" class="md:hidden text-on-surface p-2 rounded-lg hover:bg-surface-container-high transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+<!-- Mobile Dropdown -->
+<div class="hidden md:hidden bg-surface-container-low px-6 pb-6 pt-2 space-y-4" id="mobile-menu">
+<nav class="flex flex-col gap-3">
+<a class="text-on-surface-variant font-label-lg text-label-lg py-1" href="#">Home</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg py-1" href="#">About</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg py-1" href="#">Programs</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg py-1" href="#">Membership</a>
+<a class="text-primary-container font-label-lg text-label-lg py-1" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-3 pt-2">
+<a class="flex-1 text-center border border-outline-variant text-on-surface font-label-lg text-label-lg py-2.5 rounded-lg" href="#">Login</a>
+<a class="flex-1 text-center bg-primary-container text-on-primary font-label-lg text-label-lg py-2.5 rounded-lg" href="#">Join Now</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 md:px-8 py-12 md:py-16">
+<!-- Hero Header -->
+<section class="mb-12 md:mb-16 max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant mb-4">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">BENGALURU FLAGSHIP FACILITY</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary tracking-tight mb-4">
+        GET IN TOUCH.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Questions about memberships, training programs, or facility tours? Reach out to our team.
+      </p>
+</section>
+<!-- Two-Column Main Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Contact Information Cards + Map Placeholder -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Contact Info Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+<!-- Phone Card -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors duration-200 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="call">call</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Phone</p>
+<a class="font-title-md text-title-md text-primary hover:text-primary-container transition-colors" href="tel:+919876543210">+91 98765 43210</a>
+</div>
+</div>
+<!-- Email Card -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors duration-200 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Email</p>
+<a class="font-title-md text-title-md text-primary hover:text-primary-container transition-colors" href="mailto:support@repforge.io">support@repforge.io</a>
+</div>
+</div>
+<!-- Gym Address Card -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors duration-200 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="location_on">location_on</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Gym Address</p>
+<p class="font-body-md text-body-md text-primary">42 Ironworks Avenue, Indiranagar, Bengaluru 560038</p>
+</div>
+</div>
+<!-- Opening Hours Card -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 hover:border-outline transition-colors duration-200 flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="schedule">schedule</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Opening Hours</p>
+<p class="font-body-md text-body-md text-primary">Mon–Sun, 5:00 AM – 11:00 PM</p>
+</div>
+</div>
+</div>
+<!-- Dark-Themed Map Placeholder Card -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl overflow-hidden">
+<div class="relative h-64 w-full bg-surface-container-lowest">
+<img alt="RepForge Indiranagar Bengaluru Map" class="w-full h-full object-cover opacity-80" data-alt="A dark-themed minimalist urban street map of Indiranagar, Bengaluru rendered in deep charcoal and slate grey tones with subtle grid lines. The map features clean, high-contrast vector roads and a glowing electric lime green location pin marking RepForge gym. The overall aesthetic is sleek, athletic, and modern dark-mode UI." data-location="Bengaluru" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_G2DYo9bmYiyfSsAEdBNu1CqdA5dyAq6zjH_lAzbflx3aA0POigZtdXhI_kuBWjYel6uCi0MlENZpmB-5J5N0onkMwl-lEHoHnOx8-6P3eXL9zvEtFyFNsdfxNDdOcSRFcrKeAHlOzk2gcIMd-8NM_krxaBs3Dt62fwMk2bLw5MMgTByjnWjRLKHOfu1Zrd6ncA6j2zTn22UtOAjXANtakrP2wcXh_Mm1QiwSg"/>
+<!-- Overlay Pin & Label -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="flex flex-col items-center">
+<div class="bg-surface-container-low/95 border border-primary-container px-3 py-1.5 rounded-lg mb-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-primary">RepForge Indiranagar</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined" data-icon="location_on" data-weight="fill" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-5 py-3.5 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Indiranagar, Bengaluru</span>
+<a class="font-label-md text-label-md text-primary-container hover:underline flex items-center gap-1" href="#">
+<span>Get Directions</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Right Column: Contact Form Card -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-6 md:p-8">
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md text-primary mb-1">Send us a message</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Our coaching and membership team typically responds within 24 hours.</p>
+</div>
+<form class="space-y-5" id="contact-form" novalidate="">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Name -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="name">Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="name" name="name" placeholder="Alex Mercer" required="" type="text"/>
+</div>
+<!-- Email -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="email">Email</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="email" name="email" placeholder="alex@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Subject -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="subject">Subject</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="subject" name="subject" placeholder="Membership inquiry or facility tour" required="" type="text"/>
+</div>
+<!-- Message -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="message">Message</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors resize-none" id="message" name="message" placeholder="Tell us about your fitness goals or questions..." required="" rows="5"></textarea>
+</div>
+<!-- Submit Button -->
+<div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<button class="w-full sm:w-auto bg-primary-container text-on-primary font-label-lg text-label-lg px-7 py-3.5 rounded-lg hover:bg-primary-fixed-dim transition-colors duration-200 active:scale-95 flex items-center justify-center gap-2" type="submit">
+<span>Send Message</span>
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+</button>
+<p class="hidden font-body-md text-body-md text-secondary flex items-center gap-2" id="form-status">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
+<span>Message received! We'll be in touch shortly.</span>
+</p>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant mt-auto">
+<div class="w-full max-w-7xl mx-auto px-6 md:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div>
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary font-bold tracking-tight flex items-center gap-2 mb-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="fitness_center">fitness_center</span>
+<span>RepForge</span>
+</a>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant">
+            © 2025 RepForge. All rights reserved.
+          </p>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Programs</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Membership</a>
+<a class="text-primary-container dark:text-primary-container font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Contact</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Terms and Conditions</a>
+</nav>
+</div>
+</div>
+</footer>
+<script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Contact form submission feedback
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    if (contactForm && formStatus) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (contactForm.checkValidity()) {
+          formStatus.classList.remove('hidden');
+          contactForm.reset();
+          setTimeout(() => {
+            formStatus.classList.add('hidden');
+          }, 5000);
+        } else {
+          contactForm.reportValidity();
+        }
+      });
+    }
+  </script>
+</body></html>
