@@ -13,6 +13,7 @@ import paymentRoutes from './routes/paymentRoutes.js';
 import membershipRoutes from './routes/membershipRoutes.js';
 import webhookRoutes from './routes/webhookRoutes.js';
 import { validateOrigin } from './middleware/csrfOrigin.js';
+import { noStoreCache } from './middleware/noStore.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 import { AppError } from './utils/AppError.js';
 
@@ -57,12 +58,12 @@ app.use(cookieParser());
 app.use('/api/v1', validateOrigin);
 
 app.use('/api/v1', healthRoutes);
-app.use('/api/v1/auth', authRoutes);
-app.use('/api/v1/users', userRoutes);
-app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/auth', noStoreCache, authRoutes);
+app.use('/api/v1/users', noStoreCache, userRoutes);
+app.use('/api/v1/admin', noStoreCache, adminRoutes);
 app.use('/api/v1/plans', planRoutes);
-app.use('/api/v1/payments', paymentRoutes);
-app.use('/api/v1/memberships', membershipRoutes);
+app.use('/api/v1/payments', noStoreCache, paymentRoutes);
+app.use('/api/v1/memberships', noStoreCache, membershipRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

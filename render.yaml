@@ -13,7 +13,7 @@ services:
       - key: CLIENT_URL
         sync: false
       - key: COOKIE_SAMESITE
-        value: none
+        value: lax
       - key: MONGODB_URI
         sync: false
       - key: JWT_ACCESS_SECRET

@@ -130,6 +130,18 @@ export default function CheckoutPage() {
       setStage('idle');
     } catch (err) {
       setStage('idle');
+      if (err.status === 401) {
+        addToast({
+          type: 'warning',
+          title: 'Session Expired',
+          message: 'Please sign in again to continue to payment.',
+        });
+        navigate(
+          `/login?redirect=${encodeURIComponent(`/checkout?plan=${plan.slug}`)}`,
+          { replace: true }
+        );
+        return;
+      }
       addToast({
         type: 'error',
         title: 'Checkout Error',

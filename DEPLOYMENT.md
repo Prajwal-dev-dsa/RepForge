@@ -1,64 +1,49 @@
-# RepForge — Deployment Guide (Render + Vercel + MongoDB Atlas)
+# RepForge — Deployment Guide (Render + Vercel Same-Origin Proxy + MongoDB Atlas)
 
 This guide provides the exact configuration to deploy **RepForge** using:
 - **Backend:** Render (Free Web Service)
-- **Frontend:** Vercel (Hobby/Free)
+- **Frontend:** Vercel (Hobby/Free) with **Same-Origin API Reverse Proxy**
 - **Database:** MongoDB Atlas
 - **Payments:** Razorpay Test Mode (with a separate Live Mode cutover checklist)
 
 ---
 
-## 1. Deployment Architecture
+## 1. Deployment Architecture (Same-Origin API Proxy)
 
 ```text
-Browser (HTTPS)
+Browser (HTTPS on https://<your-vercel-domain>.vercel.app)
    │
    ├──► Vercel Static CDN (React + Vite SPA)
-   │       VITE_API_BASE_URL=https://<render-service>.onrender.com/api/v1
+   │       VITE_API_BASE_URL=/api/v1
    │
-   └──► Render Web Service (Node.js + Express ESM API)
-           CLIENT_URL=https://<vercel-app>.vercel.app
-           COOKIE_SAMESITE=none (with Secure + HttpOnly cookies over HTTPS)
+   └──► Vercel External Rewrite (/api/:path* ──► https://<your-render-service>.onrender.com/api/:path*)
+           │
+           ▼
+        Render Web Service (Node.js + Express ESM API)
+           CLIENT_URL=https://<your-vercel-domain>.vercel.app
+           COOKIE_SAMESITE=lax (host-only HttpOnly + Secure cookies on Vercel origin)
+           Cache-Control: no-store on all auth/user/membership/payment/admin routes
            │
            ├──► MongoDB Atlas (Mongoose + Replica Set Transactions)
            └──► Razorpay API (Server-side Order Creation & Payment Verification)
 ```
 
-> **Cross-Origin Cookie Note:** Because Vercel (`*.vercel.app`) and Render (`*.onrender.com`) are different sites, production cookies must use `NODE_ENV=production` (enables `secure: true`) and `COOKIE_SAMESITE=none`. Express has `app.set('trust proxy', 1)` enabled for Render's TLS proxy.
+> **Why Same-Origin Proxy?** Browsers restrict third-party cookies between `*.vercel.app` and `*.onrender.com`. By routing `/api/:path*` through Vercel's external rewrite (`client/vercel.json`) with `VITE_API_BASE_URL=/api/v1`, all API requests and HttpOnly cookies (`rf_access_token`, `rf_refresh_token` with `path: /api/v1/auth`, `sameSite: lax`, `secure: true`, no `COOKIE_DOMAIN`) stay strictly **same-origin** on your Vercel domain.
 
 ---
 
-## 2. Prerequisites & Accounts
+## 2. Local vs Production Configuration
 
-- GitHub repository: `https://github.com/Prajwal-dev-dsa/RepForge.git`
-- [MongoDB Atlas](https://www.mongodb.com/atlas) account with a replica-set cluster (M0 Free Tier supports multi-document transactions).
-- [Render](https://render.com) account.
-- [Vercel](https://vercel.com) account.
-- [Razorpay](https://razorpay.com) account (Test Mode keys `rzp_test_...`).
-
----
-
-## 3. Local Development Environment
-
-- **`server/.env`** (never commit):
-  - `PORT=5000`
-  - `CLIENT_URL=http://localhost:5173`
-  - `MONGODB_URI=...`
-  - `JWT_ACCESS_SECRET=...`
-  - `JWT_REFRESH_SECRET=...`
-  - `RAZORPAY_KEY_ID=rzp_test_...`
-  - `RAZORPAY_KEY_SECRET=...`
-- **`client/.env`** (never commit):
-  - `VITE_API_BASE_URL=http://localhost:5000/api/v1`
+| Environment | Frontend `VITE_API_BASE_URL` | Backend `CLIENT_URL` | Backend `COOKIE_SAMESITE` |
+|---|---|---|---|
+| **Local Dev** (`client/.env`, `server/.env`) | `http://localhost:5000/api/v1` | `http://localhost:5173` | `lax` |
+| **Production** (Vercel & Render dashboards) | `/api/v1` | `https://<your-vercel-domain>.vercel.app` | `lax` |
 
 ---
 
-## 4. Render Backend Deployment
+## 3. Render Backend Deployment
 
 Reference: [Render Node/Express Docs](https://render.com/docs/deploy-node-express-app)
-
-1. In Render Dashboard, click **New + → Web Service** and connect `https://github.com/Prajwal-dev-dsa/RepForge.git`.
-2. Configure these exact settings:
 
 | Setting | Value |
 |---|---|
@@ -69,34 +54,47 @@ Reference: [Render Node/Express Docs](https://render.com/docs/deploy-node-expres
 | **Build Command** | `npm install` |
 | **Start Command** | `npm start` |
 | **Health Check Path** | `/api/v1/health` |
-| **Instance Type** | `Free` |
-
-*(A matching [render.yaml](file:///c:/Users/Win11/Projects/RepForge/render.yaml) blueprint is also included at the repository root.)*
 
 ### Render Environment Variables
 
-| Variable | Value / Source | Required |
+| Variable | Value | Notes |
 |---|---|---|
-| `NODE_ENV` | `production` | Yes |
-| `MONGODB_URI` | Production Atlas URI (use a dedicated production DB name, not `test`) | Yes |
-| `JWT_ACCESS_SECRET` | New 64+ char random hex secret | Yes |
-| `JWT_REFRESH_SECRET` | Different 64+ char random hex secret | Yes |
-| `CLIENT_URL` | `https://<your-vercel-app>.vercel.app` (update after Step 5) | Yes |
-| `COOKIE_SAMESITE` | `none` | Yes (for Vercel ↔ Render) |
-| `RAZORPAY_KEY_ID` | `rzp_test_...` | Yes |
-| `RAZORPAY_KEY_SECRET` | Razorpay Test Key Secret | Yes |
-| `RAZORPAY_WEBHOOK_SECRET` | Optional webhook secret | Optional |
-| `ACCESS_TOKEN_TTL` | `15m` | Optional |
-| `REFRESH_TOKEN_TTL_DAYS` | `7` | Optional |
+| `NODE_ENV` | `production` | Enables `Secure` cookie flag |
+| `MONGODB_URI` | Production Atlas URI | Preserve existing secret |
+| `JWT_ACCESS_SECRET` | Existing 64+ char secret | Preserve existing secret (do not regenerate) |
+| `JWT_REFRESH_SECRET` | Existing 64+ char secret | Preserve existing secret (do not regenerate) |
+| `CLIENT_URL` | `https://<your-vercel-domain>.vercel.app` | Exact Vercel origin (no trailing slash) |
+| `COOKIE_SAMESITE` | `lax` | Works with Vercel same-origin proxy |
+| `COOKIE_DOMAIN` | *(unset / removed)* | Host-only cookies on Vercel origin |
+| `RAZORPAY_KEY_ID` | `rzp_test_...` | Preserve existing Test Mode key |
+| `RAZORPAY_KEY_SECRET` | Razorpay Test Key Secret | Preserve existing secret |
+| `RAZORPAY_WEBHOOK_SECRET` | Optional webhook secret | Only if using webhooks |
+
+> **Redeploy Render** after updating `CLIENT_URL` or `COOKIE_SAMESITE`.
 
 ---
 
-## 5. Vercel Frontend Deployment
+## 4. Vercel Frontend Deployment
 
 Reference: [Vercel Vite Docs](https://vercel.com/docs/frameworks/frontend/vite)
 
-1. In Vercel Dashboard, click **Add New → Project** and import `Prajwal-dev-dsa/RepForge`.
-2. Configure these exact settings:
+1. Update `client/vercel.json` with your actual Render backend URL:
+   ```json
+   {
+     "$schema": "https://openapi.vercel.sh/vercel.json",
+     "rewrites": [
+       {
+         "source": "/api/:path*",
+         "destination": "https://YOUR-ACTUAL-RENDER-SERVICE.onrender.com/api/:path*"
+       },
+       {
+         "source": "/(.*)",
+         "destination": "/index.html"
+       }
+     ]
+   }
+   ```
+2. Configure Vercel Project Settings:
 
 | Setting | Value |
 |---|---|
@@ -106,70 +104,29 @@ Reference: [Vercel Vite Docs](https://vercel.com/docs/frameworks/frontend/vite)
 | **Build Command** | `npm run build` |
 | **Output Directory** | `dist` |
 
-3. [client/vercel.json](file:///c:/Users/Win11/Projects/RepForge/client/vercel.json) is already configured with an SPA rewrite so React Router deep links (`/membership`, `/dashboard`, `/admin`) work on page refresh.
+3. Set Vercel Environment Variable (Production & Preview):
 
-### Vercel Environment Variables
+| Variable | Value |
+|---|---|
+| `VITE_API_BASE_URL` | `/api/v1` |
 
-| Variable | Value | Notes |
-|---|---|---|
-| `VITE_API_BASE_URL` | `https://<your-render-service>.onrender.com/api/v1` | Public build-time variable |
-
-> **Important:** Vite injects `VITE_*` variables at **build time**. Whenever you change `VITE_API_BASE_URL` in Vercel, trigger a **Redeploy** so the new bundle uses it. Never put `MONGODB_URI`, `JWT_*`, or `RAZORPAY_KEY_SECRET` on Vercel.
+> **Important:** Vite injects `VITE_*` variables at **build time**. Trigger a **Redeploy** in Vercel after changing `VITE_API_BASE_URL` or `client/vercel.json`.
 
 ---
 
-## 6. Connecting Deployed Frontend & Backend URLs
+## 5. Razorpay Webhooks
 
-1. Deploy the backend on Render first and copy its URL (e.g., `https://repforge-api.onrender.com`).
-2. Set `VITE_API_BASE_URL=https://repforge-api.onrender.com/api/v1` in Vercel and deploy the frontend.
-3. Copy your Vercel URL (e.g., `https://repforge.vercel.app`).
-4. In Render → **Environment**, set `CLIENT_URL=https://repforge.vercel.app` and redeploy/restart the Render service.
-
----
-
-## 7. MongoDB Atlas Production Configuration
-
-- Create a dedicated database user with least-privilege `readWrite` access to your production database (avoid using the default `test` database in production).
-- In **Atlas → Network Access**, Render Free services use dynamic outbound IPs. If static egress IPs are unavailable on the free plan, you may need `0.0.0.0/0` temporarily for hobby/testing—understand that this opens network reachability to the cluster and requires strong database passwords and TLS; upgrade to static IP allowlisting before commercial production.
+If you enable `POST /api/v1/webhooks/razorpay`, point Razorpay's webhook URL directly to your Render backend:
+`https://<your-render-service>.onrender.com/api/v1/webhooks/razorpay`
+(Webhooks are server-to-server and do not need to pass through Vercel.)
 
 ---
 
-## 8. Razorpay Test Mode Setup
+## 6. Deployed Smoke-Test & Troubleshooting
 
-- Keep `RAZORPAY_KEY_ID` (`rzp_test_...`) and `RAZORPAY_KEY_SECRET` in Render only.
-- Seed plans against your production database once by running `npm run seed:plans --prefix server` (pointing `MONGODB_URI` locally during initial setup or via Render Shell).
-- Bootstrap your admin account with `npm run seed:admin --prefix server`.
-
----
-
-## 9. Deployed Smoke-Test Checklist
-
-- [ ] `GET https://<render-url>/api/v1/health` returns `{ success: true, data: { status: "ok", database: "connected" } }`.
-- [ ] Public pages (`/`, `/membership`, `/programs`) load plans from MongoDB.
-- [ ] Registration, login, page refresh persistence, and logout work.
-- [ ] Completing a Razorpay Test Mode payment activates/schedules a membership in MongoDB.
-- [ ] Admin login accesses `/admin`, `/admin/plans`, and `/admin/transactions`.
-
----
-
-## 10. Common Deployment Errors & Fixes
-
-- **403 `ORIGIN_FORBIDDEN` or CORS error:** Ensure `CLIENT_URL` on Render matches your exact Vercel URL (`https://...` with no trailing slash).
-- **401 on refresh after login:** Verify `NODE_ENV=production` and `COOKIE_SAMESITE=none` on Render so cookies are sent cross-origin over HTTPS.
-- **404 on direct URL refresh in Vercel:** Confirm Root Directory in Vercel is `client` so `client/vercel.json` is applied.
-
----
-
-## 11. Free-Tier Limitations
-
-- **Render Free Web Service:** Spins down after ~15 minutes of inactivity (causing a 30–60s cold-start delay on the next request), uses an ephemeral filesystem, and has monthly free instance-hour limits. Suitable for demos/testing, not high-availability production.
-- **Vercel Hobby Plan:** Intended for personal, non-commercial projects with standard bandwidth/build limits. Upgrade to Pro for commercial gym operations.
-
----
-
-## 12. Razorpay Production Cutover Checklist (When Ready for Live Payments)
-
-1. Complete Razorpay KYC and activate Live Mode.
-2. Generate Live API Keys (`rzp_live_...`) and keep them strictly in Render Environment Variables.
-3. Configure a Live Webhook URL (`https://<render-url>/api/v1/webhooks/razorpay`) and set `RAZORPAY_WEBHOOK_SECRET` in Render.
-4. Perform one controlled low-value live verification transaction before opening to members.
+- **Verify `Refresh token is missing` is resolved:**
+  1. Log in on `https://<your-vercel-domain>.vercel.app/login`.
+  2. In DevTools → Network, verify `POST /api/v1/auth/login` goes to your Vercel domain and returns `Set-Cookie: rf_refresh_token=...; Path=/api/v1/auth; HttpOnly; Secure; SameSite=Lax`.
+  3. Refresh the page and click **Continue to Payment** on Checkout; verify `POST /api/v1/payments/orders` succeeds without `Refresh token is missing`.
+- **403 `ORIGIN_FORBIDDEN`:** Ensure `CLIENT_URL` on Render matches the exact `https://<your-vercel-domain>.vercel.app` origin.
+- **Render Free-Tier Note:** Free Render instances spin down after ~15 minutes of inactivity (30–60s cold-start delay on the next request).

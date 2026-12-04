@@ -1,13 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 process.env.NODE_ENV = 'test';
 process.env.JWT_ACCESS_SECRET = 'test_access_secret_for_integration_123456';
 process.env.JWT_REFRESH_SECRET = 'test_refresh_secret_for_integration_123456';
 process.env.CLIENT_URL = 'http://localhost:5173';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const { default: app } = await import('../src/app.js');
 const { signAccessToken } = await import('../src/utils/tokens.js');
+const { setAuthCookies, clearAuthCookies, ACCESS_COOKIE_NAME, REFRESH_COOKIE_NAME } =
+  await import('../src/utils/cookies.js');
 
 let server;
 let baseUrl;
@@ -37,7 +45,7 @@ test('API: GET /health returns 200 and accurate structure', async () => {
   assert.equal(typeof body.data.database, 'string');
 });
 
-test('API: Protected endpoints reject unauthenticated requests with 401', async () => {
+test('API: Protected endpoints reject unauthenticated requests with 401 and include no-store cache headers', async () => {
   const endpoints = [
     { method: 'GET', path: '/auth/me' },
     { method: 'GET', path: '/users/me' },
@@ -52,7 +60,19 @@ test('API: Protected endpoints reject unauthenticated requests with 401', async 
   for (const ep of endpoints) {
     const res = await fetch(`${baseUrl}${ep.path}`, { method: ep.method });
     assert.equal(res.status, 401, `Expected 401 for ${ep.method} ${ep.path}`);
+    assert.match(res.headers.get('cache-control') || '', /no-store/);
   }
+});
+
+test('API: POST /auth/refresh without refresh cookie returns 401 Refresh token is missing', async () => {
+  const res = await fetch(`${baseUrl}/auth/refresh`, {
+    method: 'POST',
+    headers: { Origin: 'http://localhost:5173' },
+  });
+  assert.equal(res.status, 401);
+  assert.match(res.headers.get('cache-control') || '', /no-store/);
+  const body = await res.json();
+  assert.equal(body.message, 'Refresh token is missing.');
 });
 
 test('API: State-changing requests without trusted Origin are rejected with 403 ORIGIN_FORBIDDEN', async () => {
@@ -129,4 +149,43 @@ test('API: Tampered access token is rejected with 401', async () => {
     },
   });
   assert.equal(res.status, 401);
+});
+
+test('Cookies: setAuthCookies and clearAuthCookies use matching paths and HttpOnly/SameSite flags', () => {
+  const setCalls = [];
+  const clearCalls = [];
+  const mockRes = {
+    cookie: (name, value, opts) => setCalls.push({ name, value, opts }),
+    clearCookie: (name, opts) => clearCalls.push({ name, opts }),
+  };
+
+  setAuthCookies(mockRes, { accessToken: 'acc', refreshToken: 'ref' });
+  clearAuthCookies(mockRes);
+
+  const accessSet = setCalls.find((c) => c.name === ACCESS_COOKIE_NAME);
+  const refreshSet = setCalls.find((c) => c.name === REFRESH_COOKIE_NAME);
+  const accessClear = clearCalls.find((c) => c.name === ACCESS_COOKIE_NAME);
+  const refreshClear = clearCalls.find((c) => c.name === REFRESH_COOKIE_NAME);
+
+  assert.equal(accessSet.opts.httpOnly, true);
+  assert.equal(accessSet.opts.path, '/api/v1');
+  assert.equal(refreshSet.opts.httpOnly, true);
+  assert.equal(refreshSet.opts.path, '/api/v1/auth');
+  assert.equal(refreshSet.opts.sameSite, 'lax');
+  assert.equal('domain' in refreshSet.opts, false);
+
+  assert.equal(accessClear.opts.path, accessSet.opts.path);
+  assert.equal(refreshClear.opts.path, refreshSet.opts.path);
+});
+
+test('Vercel config: client/vercel.json places /api/:path* proxy rewrite before SPA fallback', () => {
+  const vercelPath = path.resolve(__dirname, '../../client/vercel.json');
+  const config = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
+
+  assert.equal(Array.isArray(config.rewrites), true);
+  assert.equal(config.rewrites.length >= 2, true);
+  assert.equal(config.rewrites[0].source, '/api/:path*');
+  assert.match(config.rewrites[0].destination, /\/api\/:path\*$/);
+  assert.equal(config.rewrites[1].source, '/(.*)');
+  assert.equal(config.rewrites[1].destination, '/index.html');
 });
